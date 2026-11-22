@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <!-- Define the page character encoding and responsive viewport -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Set the homepage title -->
+    <title>FAST CARS | Car Rental</title>
+
+    <!-- Link the external stylesheet -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <!-- Main navigation -->
+    <header>
+        <nav class="navbar">
+            <a href="/" class="logo">FAST CARS</a>
+
+            <ul class="nav-links">
+                <li><a href="/cars">FLEET</a></li>
+                <li><a href="/trips">TRIPS</a></li>
+                <li><a href="/#how">HOW IT WORKS</a></li>
+                <li><a href="/about">ABOUT</a></li>
+                <li><a href="/contact">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main homepage content -->
+    <main>
+        <section class="hero">
+            <h1>Find the Right Car for Your Journey</h1>
+
+            <p>
+                Explore our vehicles and enjoy a convenient car rental
+                experience with FAST CARS.
+            </p>
+
+            <a href="/cars" class="cta-button">Explore Our Cars</a>
+        </section>
+    </main>
+
+    <!-- Website footer -->
+    <footer>
+        <p>&copy; 2026 FAST CARS. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
