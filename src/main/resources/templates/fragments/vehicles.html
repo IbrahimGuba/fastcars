@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Vehicle fragments</title></head>
+<body>
+
+<!-- One vehicle card. Use: th:replace="~{fragments/vehicles :: card(${vehicle})}"
+     The data-* attributes are read by fleet.js to filter the cards -->
+<article class="car-card" th:fragment="card(v)"
+         th:data-rate="${v.dailyRate}" th:data-category="${v.category}" th:data-transmission="${v.transmission}">
+    <a class="car-image" th:href="@{/cars/{id}(id=${v.id})}">
+        <img th:src="@{/images/cars/{file}(file=${v.image})}" th:alt="${v.name}">
+        <span class="chip mono" th:text="${v.category}">Economy</span>
+    </a>
+    <div class="car-body">
+        <h3 th:text="${v.name}">Toyota Corolla</h3>
+        <p class="car-sub" th:text="|${v.brand} · ${v.city} · ${v.seats} seats|">Toyota · Abuja · 5 seats</p>
+        <ul class="specs mono">
+            <li th:text="|${v.horsepower} HP|">139 HP</li>
+            <li th:text="|${v.acceleration}s|">9.6s</li>
+            <!-- First three letters: Aut or Man -->
+            <li th:text="${#strings.substring(v.transmission, 0, 3)}">Aut</li>
+        </ul>
+        <div class="car-footer">
+            <p class="rate">₦[[${#numbers.formatInteger(v.dailyRate, 0, 'COMMA')}]] <span>/day</span></p>
+            <a class="btn btn-dark btn-mono" th:href="@{/cars/{id}(id=${v.id})}">Book now</a>
+        </div>
+    </div>
+</article>
+
+<!-- Filters sidebar and the grid of cards. Needs "vehicles" in the model.
+     Use: th:replace="~{fragments/vehicles :: browser('Featured')}" -->
+<div class="fleet-layout" th:fragment="browser(label)">
+
+    <aside class="filters">
+        <div class="filters-head mono">
+            <span>Filters</span>
+            <button class="mono" type="button" id="reset-filters">Reset</button>
+        </div>
+
+        <div class="filter-group">
+            <div class="rate-row mono">
+                <span>Max daily rate</span>
+                <span class="rate-value" id="rate-value">₦210,000</span>
+            </div>
+            <input type="range" id="max-rate" min="0" max="210000" step="5000" value="210000">
+        </div>
+
+        <div class="filter-group">
+            <p class="mono">Body type</p>
+            <label><input type="checkbox" name="category" value="Economy"> Economy</label>
+            <label><input type="checkbox" name="category" value="Sedan"> Sedan</label>
+            <label><input type="checkbox" name="category" value="SUV"> SUV</label>
+            <label><input type="checkbox" name="category" value="Luxury"> Luxury</label>
+            <label><input type="checkbox" name="category" value="Van"> Van</label>
+        </div>
+
+        <div class="filter-group">
+            <p class="mono">Transmission</p>
+            <label><input type="checkbox" name="transmission" value="Automatic"> Automatic</label>
+            <label><input type="checkbox" name="transmission" value="Manual"> Manual</label>
+        </div>
+    </aside>
+
+    <div>
+        <div class="grid-meta mono">
+            <span><span th:text="${label}">Results</span> · <span id="result-count" th:text="${vehicles.size()}">6</span> vehicles</span>
+            <span>Sorted by rate</span>
+        </div>
+
+        <div class="car-grid">
+            <th:block th:each="v : ${vehicles}">
+                <th:block th:replace="~{fragments/vehicles :: card(${v})}"></th:block>
+            </th:block>
+        </div>
+        <p class="mono no-results" id="no-results" hidden>No vehicles match these filters</p>
+    </div>
+</div>
+
+</body>
+</html>
