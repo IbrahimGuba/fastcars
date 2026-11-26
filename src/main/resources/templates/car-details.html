@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|${vehicle.name} | FastCars Rentals|">Vehicle | FastCars Rentals</title>
+    <th:block th:replace="~{fragments/layout :: head-links}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/vehicles.css}">
+    <link rel="stylesheet" th:href="@{/css/car-details.css}">
+</head>
+<body>
+
+<th:block th:replace="~{fragments/layout :: header}"></th:block>
+
+<main class="container detail">
+
+    <nav class="breadcrumb mono">
+        <a th:href="@{/cars}">Fleet</a> / <span th:text="${vehicle.name}">Vehicle</span>
+    </nav>
+
+    <div class="detail-grid">
+
+        <div class="detail-image">
+            <img th:src="@{/images/cars/{file}(file=${vehicle.image})}" th:alt="${vehicle.name}">
+        </div>
+
+        <div>
+            <span class="chip mono" th:text="${vehicle.category}">Luxury</span>
+            <h1 th:text="${vehicle.name}">Mercedes-Benz E-Class</h1>
+            <p th:text="|${vehicle.brand} · ${vehicle.city} · ${vehicle.seats} seats|">Brand · City · 5 seats</p>
+            <p class="detail-price">₦[[${#numbers.formatInteger(vehicle.dailyRate, 0, 'COMMA')}]] <span>/ day</span></p>
+
+            <dl class="detail-specs">
+                <div><dt class="mono">Horsepower</dt><dd>[[${vehicle.horsepower}]] <small>hp</small></dd></div>
+                <div><dt class="mono">0-100 km/h</dt><dd>[[${vehicle.acceleration}]] <small>s</small></dd></div>
+                <div><dt class="mono">Transmission</dt><dd th:text="${vehicle.transmission}">Automatic</dd></div>
+                <div><dt class="mono">Seats</dt><dd th:text="${vehicle.seats}">5</dd></div>
+                <div><dt class="mono">City</dt><dd th:text="${vehicle.city}">Abuja</dd></div>
+                <div><dt class="mono">Category</dt><dd th:text="${vehicle.category}">Luxury</dd></div>
+            </dl>
+
+            <p class="detail-text" th:text="${vehicle.description}">Description</p>
+
+            <!-- Booking form. data-rate is read by car-details.js to work out the total.
+                 The server must recalculate the total itself when it saves a booking -->
+            <form class="reserve" id="booking-form" th:action="@{/bookings}" method="post" th:data-rate="${vehicle.dailyRate}">
+                <input type="hidden" name="vehicleId" th:value="${vehicle.id}">
+
+                <div class="reserve-head mono">
+                    <span>Reserve this car</span>
+                    <span th:text="|Collection in ${vehicle.city}|">Collection in Abuja</span>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-field">
+                        <span class="mono">Start date</span>
+                        <input class="input" type="date" name="startDate" required>
+                    </label>
+                    <label class="form-field">
+                        <span class="mono">End date</span>
+                        <input class="input" type="date" name="endDate" required>
+                    </label>
+                </div>
+
+                <div class="quick-pick">
+                    <span class="mono">Quick pick</span>
+                    <button class="chip mono" type="button" data-days="1">1 day</button>
+                    <button class="chip mono" type="button" data-days="3">3 days</button>
+                    <button class="chip mono" type="button" data-days="7">7 days</button>
+                </div>
+
+                <!-- Name will be pre-filled from the logged-in user once login exists -->
+                <div class="form-row">
+                    <label class="form-field">
+                        <span class="mono">Full name</span>
+                        <input class="input" type="text" name="fullName" required>
+                    </label>
+                    <label class="form-field">
+                        <span class="mono">Phone</span>
+                        <input class="input" type="tel" name="phone" placeholder="0803 000 0000" required>
+                    </label>
+                </div>
+
+                <label class="form-field form-row">
+                    <span class="mono">Notes (optional)</span>
+                    <textarea class="input" name="notes" placeholder="Airport pickup, child seat..."></textarea>
+                </label>
+
+                <dl class="totals">
+                    <div><dt class="mono">Number of days</dt><dd id="days">0</dd></div>
+                    <div><dt class="mono">Total</dt><dd class="total" id="total">₦0</dd></div>
+                </dl>
+
+                <button class="btn btn-accent btn-mono btn-block" type="submit">Book now</button>
+                <p class="mono reserve-note">Pay on pickup · Free cancellation up to 24h</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- More vehicles: three others -->
+    <div class="more">
+        <div class="more-head">
+            <h2>More vehicles</h2>
+            <a class="mono" th:href="@{/cars}">View all</a>
+        </div>
+        <div class="car-grid">
+            <th:block th:each="v : ${moreVehicles}">
+                <th:block th:replace="~{fragments/vehicles :: card(${v})}"></th:block>
+            </th:block>
+        </div>
+    </div>
+
+</main>
+
+<th:block th:replace="~{fragments/layout :: footer}"></th:block>
+<script th:src="@{/js/car-details.js}"></script>
+</body>
+</html>
