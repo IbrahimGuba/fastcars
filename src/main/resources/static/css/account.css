@@ -1,0 +1,34 @@
+/* ===== Profile and change password pages ===== */
+
+/* Narrow centred column. .small is the even narrower change-password version */
+.account { max-width: 672px; margin: 0 auto; padding: 62px 20px 60px; }
+.account.small { max-width: 576px; }
+.account-lead { margin-top: 6px; font-size: 13.5px; }
+
+.account-card { margin-top: 28px; padding: 28px 24px 24px; border: 1px solid var(--line); }
+
+/* Profile form: fields stacked with even spacing */
+.account-form { display: flex; flex-direction: column; gap: 20px; }
+.account-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.account-form .btn { align-self: flex-start; }
+
+/* Change password card */
+.account-card svg { color: var(--accent); }
+.account-card h2 { margin: 12px 0 8px; font-size: 20px; font-weight: 600; }
+.account-card p { font-size: 13.5px; }
+.account-card .form-success { margin-bottom: 16px; }
+
+.email-box {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 16px 0;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+}
+.email-box strong { font: 500 15px var(--font-body); color: var(--ink); }
+
+@media (max-width: 560px) {
+    .account-row { grid-template-columns: 1fr; }
+}
