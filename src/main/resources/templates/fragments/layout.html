@@ -3,12 +3,13 @@
 <head><title>Shared fragments</title></head>
 <body>
 
-<!-- Fonts and shared stylesheet. Included inside <head> of every page -->
+<!-- Fonts, shared stylesheet and shared script. Included inside <head> of every page -->
 <th:block th:fragment="head-links">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/site.js}" defer></script>
 </th:block>
 
 <!-- Site header -->
@@ -17,14 +18,34 @@
         <a class="logo" th:href="@{/}">FastCars <span>Rentals</span></a>
 
         <nav class="main-nav">
-            <a class="mono" th:href="@{/#fleet}">Fleet</a>
+            <a class="mono" th:href="@{/cars}">Fleet</a>
             <a class="mono" th:href="@{/trips}">Trips</a>
             <a class="mono" th:href="@{/#how-it-works}">How it works</a>
+            <a class="mono" th:href="@{/about}">About</a>
+            <a class="mono" th:href="@{/reviews}">Reviews</a>
+            <a class="mono" th:href="@{/contact}">Contact</a>
         </nav>
 
-        <!-- Placeholder until login exists. Later this shows the user's name and Sign out -->
-        <div class="header-actions">
+        <!-- Logged in: dropdown menu. "user" is a session attribute set at login -->
+        <details class="user-menu" th:if="${session.user != null}">
+            <summary class="btn">
+                <span th:text="${session.user.name}">Name</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="menu">
+                <p class="mono" th:text="${session.user.email}">email</p>
+                <a th:href="@{/trips}">Trips</a>
+                <a th:href="@{/profile}">Profile</a>
+                <a th:href="@{/change-password}">Change password</a>
+                <a class="menu-break" th:if="${session.user.admin}" th:href="@{/admin}">Owner console</a>
+                <a class="menu-break small" th:href="@{/logout}">Sign out</a>
+            </div>
+        </details>
+
+        <!-- Guest: login and register buttons -->
+        <div class="header-actions" th:unless="${session.user != null}">
             <a class="btn" th:href="@{/login}">Login</a>
+            <a class="btn btn-accent" th:href="@{/register}">Register</a>
         </div>
     </div>
 </header>
@@ -37,21 +58,39 @@
                 <a class="logo" th:href="@{/}">FastCars</a>
                 <p>Daily car rentals across Lagos, Abuja and Port Harcourt.<br>
                    Transparent rates, no hidden fees.</p>
+
+                <form class="subscribe" th:action="@{/subscribe}" method="post">
+                    <label class="mono" for="subscribe-email">New cars and offers, by email</label>
+                    <div>
+                        <input class="input" id="subscribe-email" type="email" name="email" placeholder="you@email.com" required>
+                        <button class="btn btn-accent" type="submit">
+                            Subscribe
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </button>
+                    </div>
+                </form>
             </div>
 
-            <!-- These links will point to filtered results once filtering works -->
+            <!-- Fleet and location links will point to filtered results once filtering uses the database -->
             <div class="footer-links">
                 <div>
                     <h4 class="mono">Fleet</h4>
-                    <a class="mono" th:href="@{/#fleet}">Economy</a>
-                    <a class="mono" th:href="@{/#fleet}">SUV</a>
-                    <a class="mono" th:href="@{/#fleet}">Luxury</a>
+                    <a class="mono" th:href="@{/cars}">Economy</a>
+                    <a class="mono" th:href="@{/cars}">SUV</a>
+                    <a class="mono" th:href="@{/cars}">Luxury</a>
                 </div>
                 <div>
                     <h4 class="mono">Locations</h4>
-                    <a class="mono" th:href="@{/#fleet}">Lagos</a>
-                    <a class="mono" th:href="@{/#fleet}">Abuja</a>
-                    <a class="mono" th:href="@{/#fleet}">Port Harcourt</a>
+                    <a class="mono" th:href="@{/cars}">Lagos</a>
+                    <a class="mono" th:href="@{/cars}">Abuja</a>
+                    <a class="mono" th:href="@{/cars}">Port Harcourt</a>
+                </div>
+                <div>
+                    <h4 class="mono">Company</h4>
+                    <a class="mono" th:href="@{/about}">About</a>
+                    <a class="mono" th:href="@{/reviews}">Reviews</a>
+                    <a class="mono" th:href="@{/contact}">Contact</a>
+                    <a class="mono" th:href="@{/trips}">My trips</a>
                 </div>
             </div>
         </div>
