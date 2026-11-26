@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Shared fragments</title></head>
+<body>
+
+<!-- Fonts and shared stylesheet. Included inside <head> of every page -->
+<th:block th:fragment="head-links">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</th:block>
+
+<!-- Site header -->
+<header class="site-header" th:fragment="header">
+    <div class="container">
+        <a class="logo" th:href="@{/}">FastCars <span>Rentals</span></a>
+
+        <nav class="main-nav">
+            <a class="mono" th:href="@{/#fleet}">Fleet</a>
+            <a class="mono" th:href="@{/trips}">Trips</a>
+            <a class="mono" th:href="@{/#how-it-works}">How it works</a>
+        </nav>
+
+        <!-- Placeholder until login exists. Later this shows the user's name and Sign out -->
+        <div class="header-actions">
+            <a class="btn" th:href="@{/login}">Login</a>
+        </div>
+    </div>
+</header>
+
+<!-- Site footer -->
+<footer class="site-footer" th:fragment="footer">
+    <div class="container">
+        <div class="footer-top">
+            <div>
+                <a class="logo" th:href="@{/}">FastCars</a>
+                <p>Daily car rentals across Lagos, Abuja and Port Harcourt.<br>
+                   Transparent rates, no hidden fees.</p>
+            </div>
+
+            <!-- These links will point to filtered results once filtering works -->
+            <div class="footer-links">
+                <div>
+                    <h4 class="mono">Fleet</h4>
+                    <a class="mono" th:href="@{/#fleet}">Economy</a>
+                    <a class="mono" th:href="@{/#fleet}">SUV</a>
+                    <a class="mono" th:href="@{/#fleet}">Luxury</a>
+                </div>
+                <div>
+                    <h4 class="mono">Locations</h4>
+                    <a class="mono" th:href="@{/#fleet}">Lagos</a>
+                    <a class="mono" th:href="@{/#fleet}">Abuja</a>
+                    <a class="mono" th:href="@{/#fleet}">Port Harcourt</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom mono">
+            <span>© 2026 FastCars</span>
+            <span>Drive safe · Pay on pickup</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

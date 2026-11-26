@@ -1,0 +1,229 @@
+/* ===== Homepage styles ===== */
+
+/* ---- Hero ---- */
+.hero {
+    padding: 64px 0 40px;
+    border-bottom: 1px solid var(--line);
+}
+
+.hero-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 48px;
+    align-items: end;   /* text lines up with the bottom of the image */
+}
+
+.hero h1 {
+    margin: 16px 0 24px;
+    font-size: 68px;
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+}
+.hero-lead { max-width: 400px; font-size: 13.5px; line-height: 1.6; }
+
+.hero-image { border: 1px solid var(--line); }
+.hero-image img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.hero-image figcaption { display: flex; justify-content: space-between; padding: 9px 12px; }
+.hero-image .price { color: var(--accent); }
+
+/* ---- Search bar: five equal cells, the last one holds the button ---- */
+.search-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin-top: 40px;
+    border: 1px solid var(--line);
+}
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    border-right: 1px solid var(--line);
+}
+.field select,
+.field input {
+    border: 0;
+    background: none;
+    font: 500 15px var(--font-body);
+    color: var(--ink);
+}
+.search-bar .btn {
+    margin: 10px 12px;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+}
+
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 22px; }
+
+/* ---- Section headings (used by Fleet and Process) ---- */
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px;
+}
+.section-head h2 { margin-top: 10px; }
+.section-note { max-width: 360px; font-size: 13.5px; }
+
+/* ---- Fleet ---- */
+.fleet { padding: 64px 0 60px; }
+.fleet .section-head { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.fleet .section-head a { font-size: 11px; color: var(--ink); }
+
+.fleet-layout {
+    display: grid;
+    grid-template-columns: 265px 1fr;
+    gap: 30px;
+    margin-top: 30px;
+    align-items: start;
+}
+
+/* Filters sidebar */
+.filters {
+    padding: 0 16px 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+}
+.filters-head {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+}
+.filter-group { margin-top: 24px; }
+.rate-row { display: flex; justify-content: space-between; margin-bottom: 12px; }
+.rate-value { color: var(--ink); }
+
+.filter-group input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+.filter-group label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+    font-size: 14px;
+    color: var(--ink);
+}
+.filter-group p { margin-bottom: 6px; }
+
+/* Custom square checkbox with an orange outline */
+.filter-group input[type="checkbox"] {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border: 1.5px solid var(--accent);
+}
+.filter-group input[type="checkbox"]:checked {
+    background: var(--accent);
+    box-shadow: inset 0 0 0 3px #fff;   /* leaves a white ring, so it reads as ticked */
+}
+
+/* Instant book toggle */
+.switch-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-weight: 500;
+    color: var(--ink);
+}
+.switch-row small { display: block; font-size: 11.5px; font-weight: 400; color: var(--muted); }
+
+.switch {
+    appearance: none;
+    position: relative;
+    width: 36px;
+    height: 20px;
+    border-radius: 10px;
+    background: var(--line);
+    cursor: pointer;
+}
+.switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    transition: left 0.15s;
+}
+.switch:checked { background: var(--accent); }
+.switch:checked::after { left: 18px; }
+
+/* Cards */
+.grid-meta {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+}
+.car-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+
+.car-card { background: #fff; border: 1px solid var(--line); }
+.car-image { position: relative; }
+.car-image img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+.tag { position: absolute; top: 12px; padding: 5px 8px; }
+.tag-category { left: 12px; color: var(--ink); background: #fff; border: 1px solid var(--line); }
+.tag-instant { right: 12px; display: inline-flex; align-items: center; gap: 4px; color: #fff; background: var(--accent); }
+
+.car-body { padding: 16px; }
+.car-body h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+.car-sub { margin-top: 2px; font-size: 12.5px; }
+
+.specs { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; border: 1px solid var(--line); }
+.specs li { padding: 5px 0; text-align: center; border-right: 1px solid var(--line); }
+.specs li:last-child { border-right: 0; }
+
+.car-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+.rate { font: 700 22px var(--font-display); letter-spacing: -0.02em; color: var(--ink); }
+.rate span { font: 400 11px var(--font-body); letter-spacing: 0; color: var(--muted); }
+
+/* ---- Process ---- */
+.process { padding: 56px 0; background: var(--surface); }
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 40px;
+    background: #fff;
+    border: 1px solid var(--line);
+}
+.step { padding: 28px 24px 32px; border-right: 1px solid var(--line); }
+.step:last-child { border-right: 0; }
+.step-number { color: var(--accent); }
+.step h3 { margin: 14px 0 8px; font-size: 18px; font-weight: 600; }
+.step p { font-size: 13.5px; }
+
+/* ---- Tablet and mobile ---- */
+@media (max-width: 900px) {
+    .hero-top,
+    .fleet-layout,
+    .steps { grid-template-columns: 1fr; }
+
+    .hero h1 { font-size: 48px; }
+    .search-bar { grid-template-columns: 1fr 1fr; }
+    .car-grid { grid-template-columns: repeat(2, 1fr); }
+    .section-head { flex-direction: column; align-items: start; }
+    .step { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+
+@media (max-width: 560px) {
+    .search-bar,
+    .car-grid { grid-template-columns: 1fr; }
+}
