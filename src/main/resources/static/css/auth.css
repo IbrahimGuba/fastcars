@@ -1,0 +1,59 @@
+/* ===== Login, Register and password pages: a centred card, no site header or footer ===== */
+
+/* Centres the whole block in the window, both ways */
+.auth-page {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+.auth { width: 100%; max-width: 420px; text-align: center; }
+
+.auth-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 16px;
+}
+.auth h1 { font-size: 32px; font-weight: 700; }
+.auth-lead { margin-top: 8px; font-size: 16px; }
+
+.auth-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
+    padding: 32px;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+
+.auth-field { display: flex; flex-direction: column; gap: 8px; }
+.auth-field label { font: 500 14px var(--font-body); color: var(--ink); }
+.label-row { display: flex; justify-content: space-between; align-items: baseline; }
+.label-row a { font-size: 13px; font-weight: 500; color: var(--accent); }
+
+.auth-card .input { height: 48px; padding: 0 12px; border-radius: 2px; }
+.auth-card .btn { height: 48px; font-size: 16px; }
+
+.auth-switch { margin-top: 8px; text-align: center; font-size: 14px; }
+.auth-switch a { font-weight: 500; color: var(--accent); }
+
+/* Icons inside the inputs. Add icon-mail, icon-lock or icon-user next to class="input" */
+.input.icon-mail,
+.input.icon-lock,
+.input.icon-user {
+    padding-left: 44px;
+    background-repeat: no-repeat;
+    background-position: 14px center;
+    background-size: 20px;
+}
+.icon-mail { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a92a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='16' x='2' y='4' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E"); }
+.icon-lock { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a92a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='11' x='3' y='11' rx='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E"); }
+.icon-user { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a92a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E"); }
