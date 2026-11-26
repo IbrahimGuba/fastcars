@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>FastCars Rentals | Car rental in Lagos, Abuja and Port Harcourt</title>
     <th:block th:replace="~{fragments/layout :: head-links}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/vehicles.css}">
     <link rel="stylesheet" th:href="@{/css/home.css}">
 </head>
 <body>
@@ -23,17 +24,18 @@
                     <p class="hero-lead">A fleet of well-kept cars, priced by the day and ready when you are. Pick a city, pick your dates, drive.</p>
                 </div>
 
-                <figure class="hero-image">
-                    <img th:src="@{/images/cars/corolla.jpg}" alt="Toyota Corolla">
+                <!-- Features the first vehicle in the list -->
+                <figure class="hero-image" th:if="${!vehicles.isEmpty()}" th:with="featured=${vehicles[0]}">
+                    <img th:src="@{/images/cars/{file}(file=${featured.image})}" th:alt="${featured.name}">
                     <figcaption class="mono">
-                        <span>Toyota Corolla</span>
-                        <span class="price">₦45,000 / day</span>
+                        <span th:text="${featured.name}">Toyota Corolla</span>
+                        <span class="price">₦[[${#numbers.formatInteger(featured.dailyRate, 0, 'COMMA')}]] / day</span>
                     </figcaption>
                 </figure>
             </div>
 
-            <!-- Search bar: sends city, dates and category to the homepage as a GET request -->
-            <form class="search-bar" th:action="@{/}" method="get">
+            <!-- Search bar: sends city, dates and category to /cars as a GET request -->
+            <form class="search-bar" id="search" th:action="@{/cars}" method="get">
                 <label class="field">
                     <span class="mono">Pick-up location</span>
                     <select name="city">
@@ -65,7 +67,7 @@
             </form>
 
             <ul class="hero-meta mono">
-                <li>6 vehicles ready</li>
+                <li th:text="|${vehicles.size()} vehicles ready|">6 vehicles ready</li>
                 <li>3 cities</li>
                 <li>Free cancellation up to 24h</li>
                 <li>Pay on pickup</li>
@@ -81,150 +83,35 @@
                     <p class="mono">Browse</p>
                     <h2>The fleet</h2>
                 </div>
-                <a class="mono" th:href="@{/vehicles}">View all vehicles →</a>
+                <a class="mono" th:href="@{/cars}">View all vehicles →</a>
             </div>
 
-            <div class="fleet-layout">
+            <th:block th:replace="~{fragments/vehicles :: browser('Featured')}"></th:block>
+        </div>
+    </section>
 
-                <!-- Filters (not functional yet) -->
-                <aside class="filters">
-                    <div class="filters-head mono">
-                        <span>Filters</span>
-                        <a th:href="@{/}">Reset</a>
-                    </div>
-
-                    <div class="filter-group">
-                        <div class="rate-row mono">
-                            <span>Max daily rate</span>
-                            <span class="rate-value">₦210,000</span>
-                        </div>
-                        <input type="range" name="maxRate" min="0" max="210000" step="5000" value="210000">
-                    </div>
-
-                    <div class="filter-group">
-                        <p class="mono">Body type</p>
-                        <label><input type="checkbox" name="category" value="Economy"> Economy</label>
-                        <label><input type="checkbox" name="category" value="Sedan"> Sedan</label>
-                        <label><input type="checkbox" name="category" value="SUV"> SUV</label>
-                        <label><input type="checkbox" name="category" value="Luxury"> Luxury</label>
-                        <label><input type="checkbox" name="category" value="Van"> Van</label>
-                    </div>
-
-                    <div class="filter-group">
-                        <p class="mono">Transmission</p>
-                        <label><input type="checkbox" name="transmission" value="Automatic"> Automatic</label>
-                        <label><input type="checkbox" name="transmission" value="Manual"> Manual</label>
-                    </div>
-
-                    <label class="switch-row">
-                        <span>
-                            Instant book
-                            <small>Confirmed right away</small>
-                        </span>
-                        <input class="switch" type="checkbox" name="instant">
-                    </label>
-                </aside>
-
+    <!-- REVIEWS -->
+    <section class="reviews">
+        <div class="container">
+            <div class="section-head">
                 <div>
-                    <div class="grid-meta mono">
-                        <span>Featured · 6 vehicles</span>
-                        <span>Sorted by rate</span>
-                    </div>
-
-                    <!-- TEMPORARY: six cards written by hand. Step 2 replaces them
-                         with one card inside a th:each loop that reads from MySQL -->
-                    <div class="car-grid">
-
-                        <article class="car-card">
-                            <div class="car-image">
-                                <img th:src="@{/images/cars/corolla-card.jpg}" alt="Toyota Corolla">
-                                <span class="tag tag-category mono">Economy</span>
-                                <span class="tag tag-instant mono">
-                                    <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
-                                    Instant
-                                </span>
-                            </div>
-                            <div class="car-body">
-                                <h3>Toyota Corolla</h3>
-                                <p class="car-sub">Toyota · Abuja · 5 seats</p>
-                                <ul class="specs mono">
-                                    <li>139 HP</li>
-                                    <li>9.6s</li>
-                                    <li>Aut</li>
-                                </ul>
-                                <div class="car-footer">
-                                    <p class="rate">₦45,000 <span>/day</span></p>
-                                    <a class="btn btn-dark btn-mono" th:href="@{/booking}">Book now</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Copy the article block above five more times and change the values using the table below  [Expand It if invisible]-->
-                        <!--
-================================================================================
-CAR LISTING DATA (6 CARDS)
-Instructions: Copy the card template, update the values below, and remove the
-"Instant" <span> on the Toyota Hiace and BMW 5 Series cards.
-================================================================================
-
-1. TOYOTA COROLLA
-   - Image:    corolla-card.jpg
-   - Name:     Toyota Corolla
-   - Sub line: Toyota · Abuja · 5 seats
-   - Specs:    139 HP · 9.6s · Aut
-   - Rate:     ₦45,000
-   - Category: Economy
-   - Instant:  YES
-
-2. TOYOTA HIACE
-   - Image:    hiace.jpg
-   - Name:     Toyota Hiace
-   - Sub line: Toyota · Port Harcourt · 12 seats
-   - Specs:    149 HP · 12.4s · Man
-   - Rate:     ₦85,000
-   - Category: Van
-   - Instant:  NO (Delete the Instant <span>)
-
-3. HONDA CR-V
-   - Image:    crv.jpg
-   - Name:     Honda CR-V
-   - Sub line: Honda · Port Harcourt · 5 seats
-   - Specs:    190 HP · 7.8s · Aut
-   - Rate:     ₦95,000
-   - Category: SUV
-   - Instant:  YES
-
-4. BMW 5 SERIES
-   - Image:    bmw-5-series.jpg
-   - Name:     BMW 5 Series
-   - Sub line: BMW · Lagos · 5 seats
-   - Specs:    248 HP · 6.1s · Aut
-   - Rate:     ₦165,000
-   - Category: Sedan
-   - Instant:  NO (Delete the Instant <span>)
-
-5. TESLA MODEL 3
-   - Image:    model-3.jpg
-   - Name:     Tesla Model 3
-   - Sub line: Tesla · Lagos · 5 seats
-   - Specs:    283 HP · 5.8s · Aut
-   - Rate:     ₦190,000
-   - Category: Luxury
-   - Instant:  YES
-
-6. MERCEDES-BENZ E-CLASS
-   - Image:    e-class.jpg
-   - Name:     Mercedes-Benz E-Class
-   - Sub line: Mercedes-Benz · Abuja · 5 seats
-   - Specs:    255 HP · 6.4s · Aut
-   - Rate:     ₦210,000
-   - Category: Luxury
-   - Instant:  YES
-================================================================================
--->
-
-                    </div>
+                    <p class="mono">Reviews</p>
+                    <h2>What customers say</h2>
                 </div>
+                <a class="mono" th:href="@{/reviews}">Read all reviews →</a>
+            </div>
+
+            <div class="review-grid">
+                <article class="review" th:each="t : ${testimonials}">
+                    <div>
+                        <!-- Filled stars, then faded stars up to five -->
+                        <div class="stars">
+                            <span th:text="${#strings.repeat('★', t.rating)}">★★★★★</span><span class="off" th:text="${#strings.repeat('★', 5 - t.rating)}"></span>
+                        </div>
+                        <p class="review-text" th:text="|“${t.text}”|">Review text</p>
+                    </div>
+                    <p class="mono" th:text="|${t.author} · ${t.city}|">Name · City</p>
+                </article>
             </div>
         </div>
     </section>
@@ -263,6 +150,6 @@ Instructions: Copy the card template, update the values below, and remove the
 </main>
 
 <th:block th:replace="~{fragments/layout :: footer}"></th:block>
-
+<script th:src="@{/js/fleet.js}"></script>
 </body>
 </html>
