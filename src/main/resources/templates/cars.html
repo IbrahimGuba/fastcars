@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The fleet | FastCars Rentals</title>
+    <th:block th:replace="~{fragments/layout :: head-links}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/vehicles.css}">
+</head>
+<body>
+
+<th:block th:replace="~{fragments/layout :: header}"></th:block>
+
+<main class="fleet-page">
+    <div class="container">
+        <div class="page-head">
+            <div>
+                <p class="mono">Browse</p>
+                <h1>The fleet</h1>
+            </div>
+            <a class="mono" th:href="@{/#search}">Change search</a>
+        </div>
+
+        <p class="mono search-summary" th:text="|${city} · ${category}|">All cities · All categories</p>
+
+        <th:block th:replace="~{fragments/vehicles :: browser('Results')}"></th:block>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: footer}"></th:block>
+<script th:src="@{/js/fleet.js}"></script>
+</body>
+</html>
