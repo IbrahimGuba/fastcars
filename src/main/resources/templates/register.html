@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account | FastCars Rentals</title>
+    <th:block th:replace="~{fragments/layout :: head-links}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body class="auth-page">
+
+<main class="auth">
+    <a class="auth-icon" th:href="@{/}" aria-label="Back to FastCars">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+    </a>
+    <h1>Create your account</h1>
+    <p class="auth-lead">Sign up to get started</p>
+
+    <form class="auth-card" th:action="@{/register}" method="post">
+        <!-- The server shows messages here, e.g. "This email is already registered" -->
+        <p class="form-error" th:if="${error}" th:text="${error}">Error message</p>
+
+        <div class="auth-field">
+            <label for="fullName">Full name</label>
+            <input class="input icon-user" id="fullName" type="text" name="fullName" placeholder="Your full name" required>
+        </div>
+
+        <div class="auth-field">
+            <label for="email">Email</label>
+            <input class="input icon-mail" id="email" type="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="auth-field">
+            <label for="password">Password</label>
+            <input class="input icon-lock" id="password" type="password" name="password" placeholder="••••••••" minlength="8" required>
+        </div>
+
+        <div class="auth-field">
+            <label for="confirmPassword">Confirm password</label>
+            <input class="input icon-lock" id="confirmPassword" type="password" name="confirmPassword" placeholder="••••••••" required>
+        </div>
+
+        <button class="btn btn-accent btn-block" type="submit">Create account</button>
+        <p class="auth-switch">Already have an account? <a th:href="@{/login}">Log in</a></p>
+    </form>
+</main>
+
+<script th:src="@{/js/password-match.js}"></script>
+</body>
+</html>
