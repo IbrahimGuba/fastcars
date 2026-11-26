@@ -77,6 +77,9 @@ h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.04em; }
     text-transform: uppercase;
 }
 
+.btn-lg { padding: 9px 24px; font-size: 15px; }
+.btn-block { width: 100%; }
+
 /* Small bordered tag: category labels and quick-pick buttons */
 .chip {
     display: inline-block;
@@ -92,7 +95,7 @@ button.chip { cursor: pointer; }
 
 .input {
     width: 100%;
-    padding: 10px 12px;
+    padding: 7px 12px; 
     font: 14px var(--font-body);
     color: var(--ink);
     background: #fff;
@@ -100,6 +103,22 @@ button.chip { cursor: pointer; }
 }
 .input::placeholder { color: #a3aab8; }
 textarea.input { min-height: 64px; resize: vertical; }
+.input[readonly] { background: var(--surface); }
+
+/* Page title used on account and content pages */
+.page-title {
+    margin-top: 10px;
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+}
+
+/* Messages shown above forms */
+.form-error,
+.form-success { padding: 10px 12px; font-size: 13px; border: 1px solid; }
+.form-error   { color: #b42318; background: #fef3f2; border-color: #fecdca; }
+.form-success { color: #067647; background: #ecfdf3; border-color: #abefc6; }
 
 /* ---- Header ---- */
 .site-header { border-bottom: 1px solid var(--line); }
