@@ -1,0 +1,63 @@
+/* ===== Vehicle details page (cards are in vehicles.css) ===== */
+
+.detail { padding-top: 46px; }
+
+.breadcrumb { margin-bottom: 18px; }
+.breadcrumb a:hover { color: var(--ink); }
+.breadcrumb span { color: var(--ink); }
+
+/* Photo on the left, information and booking form on the right */
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+
+/* The grey panel stretches to match the height of the right column */
+.detail-image { background: var(--surface); border: 1px solid var(--line); }
+.detail-image img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+.detail-grid h1 { margin: 14px 0 6px; font-size: 44px; font-weight: 800; letter-spacing: -0.04em; }
+.detail-price { margin: 20px 0 24px; font: 700 32px var(--font-display); letter-spacing: -0.03em; color: var(--ink); }
+.detail-price span { margin-left: 4px; font: 400 14px var(--font-body); letter-spacing: 0; color: var(--muted); }
+
+/* Specification grid: 3 columns, 2 rows */
+.detail-specs { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); }
+.detail-specs div { padding: 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.detail-specs div:nth-child(3n) { border-right: 0; }
+.detail-specs div:nth-child(n+4) { border-bottom: 0; }
+.detail-specs dd { margin-top: 6px; font: 600 17px var(--font-display); color: var(--ink); }
+.detail-specs small { font: 400 12px var(--font-body); color: var(--muted); }
+
+.detail-text { margin: 24px 0; }
+
+/* ---- Booking form ---- */
+.reserve { padding: 20px 20px 22px; border: 1px solid var(--line); }
+.reserve-head {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.form-row.form-field { grid-template-columns: 1fr; }   /* notes field: one full-width column */
+
+.quick-pick { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+
+.totals { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.totals div { display: flex; justify-content: space-between; align-items: center; }
+.totals div + div { margin-top: 8px; }
+.totals dd { font: 500 13px var(--font-mono); color: var(--ink); }
+.totals .total { font: 700 20px var(--font-display); }
+
+.btn-block { width: 100%; margin-top: 16px; padding: 13px; font-size: 13px; letter-spacing: 0.2em; }
+.reserve-note { margin-top: 12px; text-align: center; }
+
+/* ---- More vehicles ---- */
+.more { margin-top: 54px; padding: 40px 0 56px; border-top: 1px solid var(--line); }
+.more-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 24px; }
+.more-head a { font-size: 11px; color: var(--ink); }
+
+@media (max-width: 900px) {
+    .detail-grid { grid-template-columns: 1fr; }
+    .detail-grid h1 { font-size: 34px; }
+}
+@media (max-width: 560px) {
+    .form-row { grid-template-columns: 1fr; }
+}
