@@ -26,24 +26,24 @@
             <a class="mono" th:href="@{/contact}">Contact</a>
         </nav>
 
-        <!-- Logged in: dropdown menu. "user" is a session attribute set at login -->
-        <details class="user-menu" th:if="${session.user != null}">
+        <!-- Logged in: dropdown menu. AuthInterceptor sets "currentUser" on every request -->
+        <details class="user-menu" th:if="${currentUser != null}">
             <summary class="btn">
-                <span th:text="${session.user.name}">Name</span>
+                <span th:text="${currentUser.fullName}">Name</span>
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <div class="menu">
-                <p class="mono" th:text="${session.user.email}">email</p>
+                <p class="mono" th:text="${currentUser.email}">email</p>
                 <a th:href="@{/trips}">Trips</a>
                 <a th:href="@{/profile}">Profile</a>
                 <a th:href="@{/change-password}">Change password</a>
-                <a class="menu-break" th:if="${session.user.admin}" th:href="@{/admin}">Owner console</a>
+                <a class="menu-break" th:if="${currentUser.admin}" th:href="@{/admin}">Owner console</a>
                 <a class="menu-break small" th:href="@{/logout}">Sign out</a>
             </div>
         </details>
 
         <!-- Guest: login and register buttons -->
-        <div class="header-actions" th:unless="${session.user != null}">
+        <div class="header-actions" th:unless="${currentUser != null}">
             <a class="btn" th:href="@{/login}">Login</a>
             <a class="btn btn-accent" th:href="@{/register}">Register</a>
         </div>
