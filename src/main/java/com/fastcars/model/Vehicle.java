@@ -1,26 +1,52 @@
 package com.fastcars.model;
 
-// A rental car. Plain Java class for now; it becomes a database entity later.
+import jakarta.persistence.*;
+
+// A rental car. Each vehicle is one row in the "vehicles" table.
+@Entity
+@Table(name = "vehicles")
 public class Vehicle {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false, length = 100)
     private String name;
-    private String brand;
+
+    // Foreign key: the vehicles table gets a brand_id column that points at brands.id
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "brand_id")
+    private Brand brand;
+
+    @Column(nullable = false, length = 20)
     private String category;      // Economy, Sedan, SUV, Luxury or Van
+
+    @Column(nullable = false, length = 60)
     private String city;
+
     private int seats;
     private int horsepower;
     private double acceleration;  // 0-100 km/h, in seconds
+
+    @Column(nullable = false, length = 20)
     private String transmission;  // Automatic or Manual
+
     private int dailyRate;        // in naira
+
     private String image;         // file name inside static/images/cars
+
+    @Column(length = 1000)
     private String description;
 
-    // Creates a vehicle with all its details at once
-    public Vehicle(Long id, String name, String brand, String category, String city,
-                   int seats, int horsepower, double acceleration, String transmission,
-                   int dailyRate, String image, String description) {
-        this.id = id;
+    // AVAILABLE cars are shown to customers. MAINTENANCE ("send to workshop") cars are hidden
+    @Column(nullable = false, length = 20)
+    private String status = "AVAILABLE";
+
+    public Vehicle() { }
+
+    public Vehicle(String name, Brand brand, String category, String city, int seats, int horsepower,
+                   double acceleration, String transmission, int dailyRate, String image, String description) {
         this.name = name;
         this.brand = brand;
         this.category = category;
@@ -34,17 +60,30 @@ public class Vehicle {
         this.description = description;
     }
 
-    // Getters: Thymeleaf reads vehicle.name by calling getName()
+    // Getters are read by the templates, setters will be used by the admin forms
     public Long getId() { return id; }
     public String getName() { return name; }
-    public String getBrand() { return brand; }
+    public void setName(String name) { this.name = name; }
+    public Brand getBrand() { return brand; }
+    public void setBrand(Brand brand) { this.brand = brand; }
     public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
     public String getCity() { return city; }
+    public void setCity(String city) { this.city = city; }
     public int getSeats() { return seats; }
+    public void setSeats(int seats) { this.seats = seats; }
     public int getHorsepower() { return horsepower; }
+    public void setHorsepower(int horsepower) { this.horsepower = horsepower; }
     public double getAcceleration() { return acceleration; }
+    public void setAcceleration(double acceleration) { this.acceleration = acceleration; }
     public String getTransmission() { return transmission; }
+    public void setTransmission(String transmission) { this.transmission = transmission; }
     public int getDailyRate() { return dailyRate; }
+    public void setDailyRate(int dailyRate) { this.dailyRate = dailyRate; }
     public String getImage() { return image; }
+    public void setImage(String image) { this.image = image; }
     public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
 }
