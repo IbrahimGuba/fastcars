@@ -13,7 +13,7 @@
     </a>
     <div class="car-body">
         <h3 th:text="${v.name}">Toyota Corolla</h3>
-        <p class="car-sub" th:text="|${v.brand} · ${v.city} · ${v.seats} seats|">Toyota · Abuja · 5 seats</p>
+        <p class="car-sub" th:text="|${v.brand.name} · ${v.city} · ${v.seats} seats|">Toyota · Abuja · 5 seats</p>
         <ul class="specs mono">
             <li th:text="|${v.horsepower} HP|">139 HP</li>
             <li th:text="|${v.acceleration}s|">9.6s</li>
