@@ -1,28 +1,48 @@
 package com.fastcars.config;
 
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
-
 import com.fastcars.model.Brand;
 import com.fastcars.model.Vehicle;
 import com.fastcars.repository.BrandRepository;
+import com.fastcars.repository.UserRepository;
 import com.fastcars.repository.VehicleRepository;
+import com.fastcars.service.UserService;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
 
-// Runs once when the app starts and fills an empty database with the sample fleet.
+// Runs once at startup and fills an empty database with sample data.
 @Component
 public class DataSeeder implements CommandLineRunner {
 
     private final BrandRepository brandRepository;
     private final VehicleRepository vehicleRepository;
+    private final UserRepository userRepository;
+    private final UserService userService;
 
-    public DataSeeder(BrandRepository brandRepository, VehicleRepository vehicleRepository) {
+    public DataSeeder(BrandRepository brandRepository, VehicleRepository vehicleRepository,
+                      UserRepository userRepository, UserService userService) {
         this.brandRepository = brandRepository;
         this.vehicleRepository = vehicleRepository;
+        this.userRepository = userRepository;
+        this.userService = userService;
     }
 
     @Override
     public void run(String... args) {
-        // Only fill an empty database, so restarting never creates duplicates
+        seedUsers();
+        seedFleet();
+    }
+
+    // Demo accounts. List these in the login credentials file you submit
+    private void seedUsers() {
+        if (userRepository.count() > 0) {
+            return;
+        }
+        userService.register("FastCars Admin", "admin@fastcars.com", "Admin@123", "ADMIN");
+        userService.register("Demo Customer", "customer@fastcars.com", "Customer@123", "CUSTOMER");
+    }
+
+    // Only fills an empty database, so restarting never creates duplicates
+    private void seedFleet() {
         if (brandRepository.count() > 0) {
             return;
         }
