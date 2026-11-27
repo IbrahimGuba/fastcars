@@ -17,30 +17,30 @@
     <p class="account-lead">These details fill in automatically when you book a car.</p>
 
     <!-- Name and email come from the logged-in user. Phone and address will come from the database -->
-    <form class="account-card account-form" th:action="@{/profile}" method="post">
+        <form class="account-card account-form" th:action="@{/profile}" method="post">
         <p class="form-success" th:if="${saved}">Profile saved.</p>
 
         <div class="account-row">
             <label class="form-field">
                 <span class="mono">Full name</span>
-                <input class="input" type="text" name="fullName" th:value="${session.user?.name}" required>
+                <input class="input" type="text" name="fullName" th:value="${currentUser.fullName}" required>
             </label>
             <label class="form-field">
                 <span class="mono">Email</span>
-                <input class="input" type="email" th:value="${session.user?.email}" readonly>
+                <input class="input" type="email" th:value="${currentUser.email}" readonly>
             </label>
         </div>
 
         <div class="account-row">
             <label class="form-field">
                 <span class="mono">Phone</span>
-                <input class="input" type="tel" name="phone" placeholder="0803 000 0000">
+                <input class="input" type="tel" name="phone" th:value="${currentUser.phone}" placeholder="0803 000 0000">
             </label>
         </div>
 
         <label class="form-field">
             <span class="mono">Address</span>
-            <textarea class="input" name="address" placeholder="12 Adeola Odeku Street, Victoria Island, Lagos"></textarea>
+            <textarea class="input" name="address" th:text="${currentUser.address}" placeholder="12 Adeola Odeku Street, Victoria Island, Lagos"></textarea>
         </label>
 
         <button class="btn btn-accent btn-lg" type="submit">Save profile</button>
