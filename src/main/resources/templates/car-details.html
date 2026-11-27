@@ -27,7 +27,7 @@
         <div>
             <span class="chip mono" th:text="${vehicle.category}">Luxury</span>
             <h1 th:text="${vehicle.name}">Mercedes-Benz E-Class</h1>
-            <p th:text="|${vehicle.brand} · ${vehicle.city} · ${vehicle.seats} seats|">Brand · City · 5 seats</p>
+            <p th:text="|${vehicle.brand.name} · ${vehicle.city} · ${vehicle.seats} seats|">Brand · City · 5 seats</p>
             <p class="detail-price">₦[[${#numbers.formatInteger(vehicle.dailyRate, 0, 'COMMA')}]] <span>/ day</span></p>
 
             <dl class="detail-specs">
