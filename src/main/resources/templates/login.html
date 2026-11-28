@@ -18,6 +18,7 @@
 
     <!-- The field names "username" and "password" are what Spring Security expects by default -->
     <form class="auth-card" th:action="@{/login}" method="post">
+        <p class="form-success" th:if="${registered}">Account created. You can log in now.</p>
         <p class="form-error" th:if="${error}" th:text="${error}">Error message</p>
 
         <div class="auth-field">
