@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Booking received | FastCars</title>
+    <th:block th:replace="~{fragments/layout :: head-links}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/booking.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container booking-page">
+    <div class="booking-card">
+        <p class="mono booking-label">Booking received</p>
+        <h1 class="page-title" th:text="${booking.status == 'PENDING' ? 'Pending confirmation' : booking.statusLabel}">Pending confirmation</h1>
+        <p class="booking-lead">
+            Thanks, <strong th:text="${booking.fullName}">Name</strong>. We have your request and the owner will confirm it shortly.
+            You can follow its status in your trips.
+        </p>
+
+        <dl class="booking-summary">
+            <div><dt class="mono">Reference</dt><dd th:text="|#${booking.reference}|">#08AB428B</dd></div>
+            <div><dt class="mono">Status</dt>
+                <dd><span class="status-badge" th:classappend="|status-${#strings.toLowerCase(booking.status)}|" th:text="${booking.statusLabel}">Awaiting confirmation</span></dd></div>
+            <div><dt class="mono">Car</dt><dd th:text="${booking.vehicle.name}">Toyota Corolla</dd></div>
+            <div><dt class="mono">Pickup</dt>
+                <dd th:text="|${booking.vehicle.city} · ${#temporals.format(booking.startDate, 'EEE d MMM yyyy')}|">Abuja · Thu 4 Dec 2026</dd></div>
+            <div><dt class="mono">Return</dt><dd th:text="${#temporals.format(booking.endDate, 'EEE d MMM yyyy')}">Mon 8 Dec 2026</dd></div>
+            <div><dt class="mono">Duration</dt><dd th:text="|${booking.days} ${booking.days == 1 ? 'day' : 'days'}|">4 days</dd></div>
+            <div class="booking-total"><dt class="mono">Total</dt>
+                <dd th:text="|₦${#numbers.formatInteger(booking.total, 1, 'COMMA')}|">₦180,000</dd></div>
+        </dl>
+
+        <p class="booking-note">You pay on pickup. Nothing is charged online.</p>
+
+        <div class="booking-actions">
+            <a class="btn btn-dark btn-lg" th:href="@{/trips}">View my trips</a>
+            <a class="btn btn-lg" th:href="@{/cars}">Browse more cars</a>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>
