@@ -70,16 +70,18 @@
                 </div>
 
                 <!-- Name will be pre-filled from the logged-in user once login exists -->
-                <div class="form-row">
+               <div class="form-row">
                     <label class="form-field">
                         <span class="mono">Full name</span>
-                        <input class="input" type="text" name="fullName" required>
+                        <input class="input" type="text" name="fullName" th:value="${currentUser != null ? currentUser.fullName : ''}" required>
                     </label>
+                    
                     <label class="form-field">
                         <span class="mono">Phone</span>
-                        <input class="input" type="tel" name="phone" placeholder="0803 000 0000" required>
+                        <input class="input" type="tel" name="phone" placeholder="0803 000 0000" th:value="${currentUser != null ? currentUser.phone : ''}" required>
                     </label>
                 </div>
+
 
                 <label class="form-field form-row">
                     <span class="mono">Notes (optional)</span>
