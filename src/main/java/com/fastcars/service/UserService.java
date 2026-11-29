@@ -1,9 +1,10 @@
 package com.fastcars.service;
 
-import com.fastcars.model.User;
-import com.fastcars.repository.UserRepository;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import com.fastcars.model.User;
+import com.fastcars.repository.UserRepository;
 
 // Account logic: creating users and checking passwords
 @Service
@@ -33,6 +34,16 @@ public class UserService {
             return user;
         }
         return null;
+    }
+    
+    // Used by the change-password page to check the "current password" field
+    public boolean passwordMatches(User user, String rawPassword) {
+        return encoder.matches(rawPassword, user.getPassword());
+    }
+
+    public void changePassword(User user, String newPassword) {
+        user.setPassword(encoder.encode(newPassword));
+        userRepository.save(user);
     }
 
     public User findById(Long id) {
