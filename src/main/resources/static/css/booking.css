@@ -1,0 +1,29 @@
+/* Booking confirmation page. The status badge is reused by the Trips page */
+.booking-page { padding: 64px 0 96px; }
+.booking-card { max-width: 576px; margin: 0 auto; }
+
+.booking-label { color: var(--accent); margin-bottom: 12px; }
+.booking-lead { color: var(--text); font-size: 14px; line-height: 1.6; margin: 12px 0 28px; }
+.booking-lead strong { color: var(--ink); }
+
+/* Key/value table: label on the left, value on the right */
+.booking-summary { border-top: 1px solid var(--line); }
+.booking-summary > div {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+.booking-summary dt { color: var(--muted); }
+.booking-summary dd { margin: 0; color: var(--ink); font-size: 14px; font-weight: 500; text-align: right; }
+.booking-total dd { font-family: "Outfit", sans-serif; font-size: 20px; font-weight: 800; }
+
+.booking-note { margin: 20px 0 28px; color: var(--muted); font-size: 13px; }
+.booking-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Status badges (PENDING / CONFIRMED / CANCELLED) */
+.status-badge {
+  display: inline-block; padding: 4px 10px; border-radius: 999px;
+  font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.status-pending   { background: #fff1ec; color: var(--accent); }
+.status-confirmed { background: #e8f6ee; color: #1a7f4b; }
+.status-cancelled { background: #f1f2f4; color: var(--muted); }
