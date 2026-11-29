@@ -1,21 +1,23 @@
 package com.fastcars.config;
 
-import com.fastcars.model.User;
-import com.fastcars.service.UserService;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
+import java.util.List;
+
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
-import java.util.List;
+import com.fastcars.model.User;
+import com.fastcars.service.UserService;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 // Runs before every page request. It finds the logged-in user and blocks protected pages.
 @Component
 public class AuthInterceptor implements HandlerInterceptor {
 
     // Pages that need a login. Anything under /admin also needs the ADMIN role
-    private static final List<String> LOGIN_REQUIRED = List.of("/trips", "/profile", "/change-password", "/bookings", "/admin");
+    private static final List<String> LOGIN_REQUIRED = List.of("/trips", "/profile", "/change-password", "/booking", "/admin");
 
     private final UserService userService;
 
