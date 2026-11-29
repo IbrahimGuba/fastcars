@@ -91,6 +91,9 @@
                     <div><dt class="mono">Total</dt><dd class="total" id="total">₦0</dd></div>
                 </dl>
 
+                <!-- For displaying error message when booking fails-->
+                <p class="form-error" th:if="${bookingError}" th:text="${bookingError}"></p>
+
                 <button class="btn btn-accent btn-mono btn-block" type="submit">Book now</button>
                 <p class="mono reserve-note">Pay on pickup · Free cancellation up to 24h</p>
             </form>
