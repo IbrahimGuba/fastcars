@@ -2,6 +2,7 @@ package com.fastcars.service;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
@@ -59,6 +60,18 @@ public class BookingService {
 
     public Booking findByReference(String reference) {
         return bookingRepository.findByReference(reference).orElse(null);
+    }
+
+        public List<Booking> findForUser(User user) {
+        return bookingRepository.findByUserOrderByStartDateAsc(user);
+    }
+
+    // Only trips that are still upcoming can be cancelled
+    public void cancel(Booking booking) {
+        if (booking.isUpcoming()) {
+            booking.setStatus("CANCELLED");
+            bookingRepository.save(booking);
+        }
     }
 
     // 8 random letters/digits like 08AB428B. Try again in the rare case it already exists
