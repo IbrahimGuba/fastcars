@@ -16,4 +16,9 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
 
     // All bookings of one customer, soonest pickup first
     List<Booking> findByUserOrderByStartDateAsc(User user);
+
+    // Every booking, newest first (admin list)
+    List<Booking> findAllByOrderByCreatedAtDesc();
+
+    long countByStatus(String status);
 }
