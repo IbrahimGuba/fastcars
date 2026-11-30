@@ -79,6 +79,16 @@ public class Booking {
             default -> "Awaiting confirmation";
         };
     }
+    
+    // Not cancelled, and the return date has not passed yet
+    public boolean isUpcoming() {
+        return !status.equals("CANCELLED") && !endDate.isBefore(LocalDate.now());
+    }
+
+    // Confirmed by the owner and the return date has passed
+    public boolean isCompleted() {
+        return status.equals("CONFIRMED") && endDate.isBefore(LocalDate.now());
+    }
 
     public Long getId() { return id; }
     public String getReference() { return reference; }
