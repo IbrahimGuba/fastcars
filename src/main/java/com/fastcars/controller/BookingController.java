@@ -1,7 +1,8 @@
 package com.fastcars.controller;
 
-import java.time.LocalDate;
-
+import com.fastcars.model.Booking;
+import com.fastcars.model.User;
+import com.fastcars.service.BookingService;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
@@ -14,11 +15,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import com.fastcars.model.Booking;
-import com.fastcars.model.User;
-import com.fastcars.service.BookingService;
+import java.time.LocalDate;
+import java.util.Comparator;
+import java.util.List;
 
-// Creating a booking and showing the "Booking received" page
+// Creating bookings, the confirmation page, the Trips page and cancelling
 @Controller
 public class BookingController {
 
@@ -49,16 +50,52 @@ public class BookingController {
     @GetMapping("/booking/{reference}")
     public String confirmation(@PathVariable String reference,
                                @RequestAttribute("currentUser") User user, Model model) {
-        Booking booking = bookingService.findByReference(reference);
-
-        // Only the owner (or an admin) may see a booking. Everyone else gets 404
-        boolean allowed = booking != null
-                && (booking.getUser().getId().equals(user.getId()) || user.isAdmin());
-        if (!allowed) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-        }
-
+        Booking booking = findOwnBooking(reference, user, true);
         model.addAttribute("booking", booking);
         return "booked";
+    }
+
+    // ---- Trips ----
+
+    @GetMapping("/trips")
+    public String trips(@RequestAttribute("currentUser") User user,
+                        @RequestParam(defaultValue = "upcoming") String tab,
+                        @RequestParam(required = false) String cancelled, Model model) {
+        List<Booking> all = bookingService.findForUser(user);
+
+        // Upcoming: soonest first. Past: most recent first
+        List<Booking> upcoming = all.stream().filter(Booking::isUpcoming).toList();
+        List<Booking> past = all.stream().filter(b -> !b.isUpcoming())
+                .sorted(Comparator.comparing(Booking::getStartDate).reversed()).toList();
+
+        boolean showPast = tab.equals("past");
+
+        model.addAttribute("trips", showPast ? past : upcoming);
+        model.addAttribute("tab", showPast ? "past" : "upcoming");
+        model.addAttribute("upcomingCount", upcoming.size());
+        model.addAttribute("pastCount", past.size());
+        model.addAttribute("completedCount", all.stream().filter(Booking::isCompleted).count());
+        model.addAttribute("bookedValue", all.stream()
+                .filter(b -> !b.getStatus().equals("CANCELLED")).mapToInt(Booking::getTotal).sum());
+        model.addAttribute("cancelled", cancelled != null);
+        return "trips";
+    }
+
+    @PostMapping("/bookings/{reference}/cancel")
+    public String cancel(@PathVariable String reference, @RequestAttribute("currentUser") User user) {
+        // Only the owner may cancel, so admins are not allowed here (false)
+        Booking booking = findOwnBooking(reference, user, false);
+        bookingService.cancel(booking);
+        return "redirect:/trips?cancelled";
+    }
+
+    // Returns the booking if it belongs to the user (or the user is an admin and allowed), otherwise 404
+    private Booking findOwnBooking(String reference, User user, boolean adminAllowed) {
+        Booking booking = bookingService.findByReference(reference);
+        boolean isOwner = booking != null && booking.getUser().getId().equals(user.getId());
+        if (!isOwner && !(adminAllowed && booking != null && user.isAdmin())) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+        return booking;
     }
 }
