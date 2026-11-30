@@ -53,4 +53,8 @@ public class UserService {
     public User save(User user) {
         return userRepository.save(user);
     }
+
+    public long count() {
+        return userRepository.count();
+    }
 }
