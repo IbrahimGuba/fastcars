@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Brands | FastCars Admin</title>
+    <th:block th:replace="~{fragments/layout :: head-links}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/booking.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <script th:src="@{/js/admin.js}" defer></script>
+</head>
+<body>
+<div th:replace="~{fragments/admin :: shell('brands', ~{::section})}">
+    <section>
+        <div class="admin-head">
+            <p class="mono admin-label" th:text="|${#lists.size(brands)} brands|">0 brands</p>
+            <a class="btn btn-accent" th:href="@{/admin/brands(add=1)}">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Add brand</a>
+        </div>
+
+        <p class="form-error" th:if="${pageError}" th:text="${pageError}"></p>
+
+        <!-- Empty state -->
+        <div class="empty-card" th:if="${#lists.isEmpty(brands)}">
+            <h2>No brands yet</h2>
+            <p>Add the marques in your fleet so the catalogue stays tidy.</p>
+        </div>
+
+        <!-- Brand rows -->
+        <div class="admin-list" th:unless="${#lists.isEmpty(brands)}">
+            <div class="admin-row brand-row" th:each="b : ${brands}" th:with="n=${vehicleCounts.get(b.id)}">
+                <div class="brand-id">
+                    <img class="brand-logo" th:if="${b.logoUrl != null and !#strings.isEmpty(b.logoUrl)}" th:src="${b.logoUrl}" th:alt="${b.name}">
+                    <div>
+                        <strong th:text="${b.name}">Toyota</strong>
+                        <p class="row-sub" th:text="|${n} ${n == 1 ? 'vehicle' : 'vehicles'}|">2 vehicles</p>
+                        <p class="row-sub" th:if="${b.country != null and !#strings.isEmpty(b.country)}" th:text="${b.country}">Japan</p>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="status-badge" th:classappend="|status-${#strings.toLowerCase(b.status)}|" th:text="${b.status}">ACTIVE</span>
+                </div>
+
+                <div class="row-actions">
+                    <a class="btn" th:href="@{/admin/brands(edit=${b.id})}">Edit</a>
+
+                    <form th:action="@{/admin/brands/{id}/status(id=${b.id})}" method="post">
+                        <input type="hidden" name="status" th:value="${b.status == 'ACTIVE' ? 'ARCHIVED' : 'ACTIVE'}">
+                        <button class="btn-text" type="submit" th:text="${b.status == 'ACTIVE' ? 'Archive' : 'Restore'}">Archive</button>
+                    </form>
+
+                    <form th:action="@{/admin/brands/{id}/delete(id=${b.id})}" method="post" th:attr="data-confirm='Remove ' + ${b.name} + ' permanently?'">
+                        <button class="btn-text" type="submit">Remove</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add / Edit dialog -->
+        <dialog class="admin-dialog narrow" th:if="${form != null}" data-open-on-load th:attr="data-close-url=@{/admin/brands}">
+            <form th:action="@{/admin/brands/save}" method="post">
+                <input type="hidden" name="id" th:value="${form.id()}">
+
+                <div class="dialog-head">
+                    <h2 th:text="${form.id() == null ? 'Add brand' : 'Edit brand'}">Add brand</h2>
+                    <a class="dialog-close" th:href="@{/admin/brands}" aria-label="Close">&times;</a>
+                </div>
+
+                <p class="form-error" th:if="${dialogError}" th:text="${dialogError}"></p>
+
+                <div class="dialog-grid">
+                    <label class="form-field">
+                        <span class="mono">Name</span>
+                        <input class="input" type="text" name="name" th:value="${form.name()}" placeholder="Toyota" required>
+                    </label>
+                    <label class="form-field">
+                        <span class="mono">Country</span>
+                        <input class="input" type="text" name="country" th:value="${form.country()}" placeholder="Japan">
+                    </label>
+                    <label class="form-field span-2">
+                        <span class="mono">Logo URL</span>
+                        <input class="input" type="text" name="logoUrl" th:value="${form.logoUrl()}" placeholder="https://...">
+                    </label>
+                    <label class="form-field span-2">
+                        <span class="mono">Description</span>
+                        <textarea class="input" name="description" rows="3" th:text="${form.description()}"></textarea>
+                    </label>
+                    <label class="form-field span-2">
+                        <span class="mono">Status</span>
+                        <select class="input" name="status">
+                            <option value="ACTIVE" th:selected="${form.status() == 'ACTIVE'}">Active</option>
+                            <option value="ARCHIVED" th:selected="${form.status() == 'ARCHIVED'}">Archived</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="dialog-actions">
+                    <a class="btn" th:href="@{/admin/brands}">Cancel</a>
+                    <button class="btn btn-accent" type="submit" th:text="${form.id() == null ? 'Add brand' : 'Save changes'}">Add brand</button>
+                </div>
+            </form>
+        </dialog>
+    </section>
+</div>
+</body>
+</html>

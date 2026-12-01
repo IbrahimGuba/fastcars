@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reviews | FastCars</title>
+    <th:block th:replace="~{fragments/layout :: head-links}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/pages.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container">
+    <div class="page-head">
+        <p class="mono page-eyebrow">Reviews</p>
+        <h1 class="page-heading">What customers say</h1>
+        <p class="page-lead">Real trips, real cars. Read what renters say, then add your own.</p>
+    </div>
+
+    <div class="reviews-layout">
+        <!-- Live reviews -->
+        <div class="review-cards">
+            <article class="review-card" th:each="t : ${testimonials}">
+                <p class="stars"><span th:text="${#strings.repeat('★', t.rating)}">★★★★★</span><span th:text="${#strings.repeat('☆', 5 - t.rating)}"></span></p>
+                <blockquote th:text="${'“' + t.text + '”'}">“Review text”</blockquote>
+                <footer>
+                    <p class="mono review-who"><span class="who-name" th:text="${t.author}">Ada Okafor</span> <span th:text="${'· ' + t.city}">· Lagos</span></p>
+                    <p class="review-car" th:if="${t.car != null and !#strings.isEmpty(t.car)}" th:text="${t.car}">Toyota Corolla</p>
+                </footer>
+            </article>
+        </div>
+
+        <!-- Logged in: the review form -->
+        <form class="review-form-card" th:if="${currentUser != null}" th:action="@{/reviews}" method="post">
+            <h2>Tell us about your rental</h2>
+            <p class="review-form-note">Reviews are checked by our team before they appear.</p>
+
+            <p class="form-success" th:if="${submitted}">Thank you. Your review will appear once our team has checked it.</p>
+            <p class="form-error" th:if="${error}" th:text="${error}"></p>
+
+            <div class="review-form-grid">
+                <label class="form-field">
+                    <span class="mono">Your name</span>
+                    <input class="input" type="text" name="author" th:value="${author}" placeholder="Ada Okafor" required>
+                </label>
+                <label class="form-field">
+                    <span class="mono">City</span>
+                    <input class="input" type="text" name="city" th:value="${city}" placeholder="Lagos" required>
+                </label>
+
+                <label class="form-field">
+                    <span class="mono">Car rented (optional)</span>
+                    <input class="input" type="text" name="car" th:value="${car}" placeholder="Toyota Corolla">
+                </label>
+                <div class="form-field">
+                    <span class="mono">Rating</span>
+                    <!-- Five radio buttons shown as stars. Written 5 to 1 because CSS draws them in reverse -->
+                    <div class="star-picker">
+                        <th:block th:each="n : ${#numbers.sequence(5, 1, -1)}">
+                            <input type="radio" name="rating" th:id="|star${n}|" th:value="${n}" th:checked="${rating == null ? n == 5 : rating == n}">
+                            <label th:for="|star${n}|" th:title="|${n} stars|">★</label>
+                        </th:block>
+                    </div>
+                </div>
+
+                <label class="form-field span-2">
+                    <span class="mono">Your review</span>
+                    <textarea class="input" name="text" th:text="${text}" placeholder="The car was clean, pickup took five minutes..." required></textarea>
+                </label>
+                <label class="form-field span-2">
+                    <span class="mono">Email (optional, not published)</span>
+                    <input class="input" type="email" name="email" th:value="${email}" placeholder="you@email.com">
+                </label>
+            </div>
+
+            <button class="btn btn-accent btn-lg btn-block" type="submit">Submit review</button>
+        </form>
+
+        <!-- Guest: ask to log in -->
+        <div class="review-form-card" th:unless="${currentUser != null}">
+            <h2>Tell us about your rental</h2>
+            <p class="review-form-note">Log in to add your own review. Reviews are checked by our team before they appear.</p>
+            <a class="btn btn-accent btn-lg" th:href="@{/login}">Log in</a>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

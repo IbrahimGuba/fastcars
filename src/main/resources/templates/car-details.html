@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="|${vehicle.name} | FastCars Rentals|">Vehicle | FastCars Rentals</title>
+    <title th:text="${vehicle.name} + ' | FastCars Rentals'">Vehicle | FastCars Rentals</title>
     <th:block th:replace="~{fragments/layout :: head-links}"></th:block>
     <link rel="stylesheet" th:href="@{/css/vehicles.css}">
     <link rel="stylesheet" th:href="@{/css/car-details.css}">
@@ -75,7 +75,7 @@
                         <span class="mono">Full name</span>
                         <input class="input" type="text" name="fullName" th:value="${currentUser != null ? currentUser.fullName : ''}" required>
                     </label>
-                    
+
                     <label class="form-field">
                         <span class="mono">Phone</span>
                         <input class="input" type="tel" name="phone" placeholder="0803 000 0000" th:value="${currentUser != null ? currentUser.phone : ''}" required>

@@ -48,17 +48,7 @@ public class AccountController {
     public String savePassword(@RequestAttribute("currentUser") User user,
                                @RequestParam String currentPassword, @RequestParam String newPassword,
                                @RequestParam String confirmPassword, Model model) {
-        String error = null;
-        if (!userService.passwordMatches(user, currentPassword)) {
-            error = "Your current password is incorrect.";
-        } else if (newPassword.length() < 8) {
-            error = "The new password must be at least 8 characters.";
-        } else if (!newPassword.equals(confirmPassword)) {
-            error = "The new passwords do not match.";
-        } else if (newPassword.equals(currentPassword)) {
-            error = "The new password must be different from the current one.";
-        }
-
+        String error = userService.checkPasswordChange(user, currentPassword, newPassword, confirmPassword);
         if (error != null) {
             model.addAttribute("error", error);
             model.addAttribute("changed", false);

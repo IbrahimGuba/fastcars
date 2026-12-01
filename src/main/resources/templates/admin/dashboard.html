@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | FastCars Admin</title>
+    <th:block th:replace="~{fragments/layout :: head-links}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{fragments/admin :: shell('dashboard', ~{::section})}">
+    <section>
+        <p class="mono admin-label">Overview</p>
+
+        <div class="dash-grid">
+            <a class="dash-card" th:href="@{/admin/users}">
+                <p class="mono dash-label">Users <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></p>
+                <p class="dash-number" th:text="${userCount}">0</p>
+                <p class="dash-note">Registered customers and admins</p>
+            </a>
+
+            <a class="dash-card" th:href="@{/admin/bookings}">
+                <p class="mono dash-label">Bookings <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></p>
+                <p class="dash-number" th:text="${bookingCount}">0</p>
+                <p class="dash-note">All reservations on record</p>
+                <p class="mono dash-alert" th:if="${pendingCount > 0}" th:text="|${pendingCount} awaiting confirmation|">1 awaiting confirmation</p>
+            </a>
+
+            <a class="dash-card" th:href="@{/admin/subscribers}">
+                <p class="mono dash-label">Subscribers <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></p>
+                <p class="dash-number" th:text="${subscriberCount}">0</p>
+                <p class="dash-note">Newsletter sign-ups</p>
+            </a>
+
+            <a class="dash-card" th:href="@{/admin/queries}">
+                <p class="mono dash-label">Queries <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></p>
+                <p class="dash-number" th:text="${queryCount}">0</p>
+                <p class="dash-note">Messages from the contact form</p>
+            </a>
+        </div>
+
+        <div class="admin-note">
+            <p class="mono dash-label">How bookings work</p>
+            <p>Every new booking starts as Pending. Open Bookings, check the dates, then Confirm or Cancel it. Customers see the status on their trips page.</p>
+            <a class="mono admin-link" th:href="@{/admin/bookings}">Review bookings
+                <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+    </section>
+</div>
+</body>
+</html>

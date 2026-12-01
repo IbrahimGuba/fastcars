@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About | FastCars</title>
+    <th:block th:replace="~{fragments/layout :: head-links}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/pages.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main>
+    <!-- Hero and quick facts -->
+    <section class="container about-top">
+        <div class="about-hero">
+            <div>
+                <p class="mono page-eyebrow">About FastCars</p>
+                <h1 class="page-heading">Cars kept<br>the right way</h1>
+                <p class="page-lead">FastCars started with three cars in Lekki and one rule: never hand over a vehicle we wouldn't drive ourselves. Every car is serviced on schedule, cleaned between trips and priced openly by the day — no airport counters, no surprise fees.</p>
+            </div>
+            <img class="about-image" th:src="@{/images/cars/crv.jpg}" alt="Honda CR-V">
+        </div>
+
+        <div class="about-facts">
+            <div><p class="mono">Cities</p><strong th:text="${site['pickupHubs']}">Lagos · Abuja · Port Harcourt</strong></div>
+            <div><p class="mono">Fleet</p><strong>Economy to luxury</strong></div>
+            <div><p class="mono">Keys</p><strong>Pay on pickup</strong></div>
+            <div><p class="mono">Cancellation</p><strong>Free up to 24 hours</strong></div>
+        </div>
+    </section>
+
+    <!-- Values -->
+    <section class="about-values">
+        <div class="container">
+            <div class="values-head">
+                <div>
+                    <p class="mono page-eyebrow">What we stand for</p>
+                    <h2>Three things we won't compromise</h2>
+                </div>
+                <p>It isn't complicated. Keep the cars right, keep the price clear, keep the phone answered.</p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <p class="mono">01</p>
+                    <h3>Honest pricing</h3>
+                    <p>The rate on the card is the rate you pay. Insurance, servicing and cleaning are already inside it.</p>
+                </div>
+                <div class="value-card">
+                    <p class="mono">02</p>
+                    <h3>Well-kept cars</h3>
+                    <p>Each vehicle is inspected between rentals — tyres, brakes, fluids — before the next driver takes the keys.</p>
+                </div>
+                <div class="value-card">
+                    <p class="mono">03</p>
+                    <h3>Real people</h3>
+                    <p>Message us before, during or after your trip. Someone in your city answers, not a call centre.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="about-cta">
+        <div class="container">
+            <div>
+                <h2>Ready when you are</h2>
+                <p>Browse the fleet, pick your dates, and collect the keys in your city. Questions first? We answer within one working day.</p>
+            </div>
+            <div class="about-cta-actions">
+                <a class="btn btn-accent btn-lg" th:href="@{/cars}">Browse the fleet →</a>
+                <a class="btn btn-lg" th:href="@{/contact}">Talk to us</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Account | FastCars Admin</title>
+    <th:block th:replace="~{fragments/layout :: head-links}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{fragments/admin :: shell('account', ~{::section})}">
+    <section>
+        <p class="mono admin-label" th:text="|Signed in as ${currentUser.email}|">Signed in as admin@fastcars.com</p>
+
+        <div class="admin-card account-box">
+            <svg class="account-icon" viewBox="0 0 24 24"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            <h2>Change your password</h2>
+            <p>Enter your current password, then choose a new one of at least 8 characters.</p>
+
+            <p class="form-success" th:if="${changed}">Password changed.</p>
+            <p class="form-error" th:if="${error}" th:text="${error}"></p>
+
+            <form th:action="@{/admin/account}" method="post">
+                <label class="form-field">
+                    <span class="mono">Current password</span>
+                    <input class="input" type="password" name="currentPassword" autocomplete="current-password" required>
+                </label>
+                <label class="form-field">
+                    <span class="mono">New password</span>
+                    <input class="input" type="password" name="newPassword" minlength="8" autocomplete="new-password" required>
+                </label>
+                <label class="form-field">
+                    <span class="mono">Confirm new password</span>
+                    <input class="input" type="password" name="confirmPassword" minlength="8" autocomplete="new-password" required>
+                </label>
+                <div>
+                    <button class="btn btn-accent btn-lg" type="submit">Change password</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</div>
+</body>
+</html>

@@ -50,6 +50,7 @@ public class BookingService {
             throw new IllegalArgumentException("A booking can be at most 365 days.");
         }
 
+        
         // The total is always calculated here from the database price
         int total = (int) days * vehicle.getDailyRate();
 
@@ -72,6 +73,39 @@ public class BookingService {
             booking.setStatus("CANCELLED");
             bookingRepository.save(booking);
         }
+    }
+
+    // status null = every booking. Otherwise only PENDING, CONFIRMED or CANCELLED
+    public List<Booking> findAll(String status) {
+        List<Booking> all = bookingRepository.findAllByOrderByCreatedAtDesc();
+        if (status == null) {
+            return all;
+        }
+        return all.stream().filter(b -> b.getStatus().equals(status)).toList();
+    }
+
+    public long count() {
+        return bookingRepository.count();
+    }
+
+    public long countByStatus(String status) {
+        return bookingRepository.countByStatus(status);
+    }
+
+    // Only a waiting booking that has not already ended can be confirmed
+    public void confirm(Booking booking) {
+        if (!booking.getStatus().equals("PENDING") || !booking.isUpcoming()) {
+            return;
+        }
+
+        // A car cannot be confirmed twice for overlapping dates (a return day may equal the next pickup day)
+        if (bookingRepository.existsByVehicleAndStatusAndStartDateLessThanAndEndDateGreaterThan(
+                booking.getVehicle(), "CONFIRMED", booking.getEndDate(), booking.getStartDate())) {
+            throw new IllegalArgumentException("This car is already confirmed for overlapping dates. Cancel one of the two bookings first.");
+        }
+
+        booking.setStatus("CONFIRMED");
+        bookingRepository.save(booking);
     }
 
     // 8 random letters/digits like 08AB428B. Try again in the rare case it already exists

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vehicles | FastCars Admin</title>
+    <th:block th:replace="~{fragments/layout :: head-links}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/booking.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <script th:src="@{/js/admin.js}" defer></script>
+</head>
+<body>
+<div th:replace="~{fragments/admin :: shell('vehicles', ~{::section})}">
+    <section>
+        <div class="admin-head">
+            <p class="mono admin-label" th:text="|${#lists.size(vehicles)} vehicles in the fleet|">6 vehicles in the fleet</p>
+            <a class="btn btn-accent" th:href="@{/admin/vehicles(add=1)}">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Add vehicle</a>
+        </div>
+
+        <p class="form-error" th:if="${pageError}" th:text="${pageError}"></p>
+
+        <!-- Stats -->
+        <div class="fleet-stats">
+            <div>
+                <p class="mono">Vehicles</p>
+                <p class="fleet-number" th:text="${#lists.size(vehicles)}">6</p>
+                <p class="mono">In the fleet</p>
+            </div>
+            <div>
+                <p class="mono">Available</p>
+                <p class="fleet-number" th:text="${availableCount}">6</p>
+                <p class="mono">Listed to customers</p>
+            </div>
+            <div>
+                <p class="mono">Maintenance</p>
+                <p class="fleet-number" th:text="${maintenanceCount}">0</p>
+                <p class="mono">Hidden from the fleet</p>
+            </div>
+            <div>
+                <p class="mono">Average rate</p>
+                <p class="fleet-number" th:text="|₦${#numbers.formatInteger(averageRate, 1, 'COMMA')}|">₦131,667</p>
+                <p class="mono">Per day</p>
+            </div>
+        </div>
+
+        <div class="admin-search">
+            <label class="search-box">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input class="input" type="search" placeholder="Search by name, brand or city" data-filter-input>
+            </label>
+            <span class="mono" data-filter-count th:text="|${#lists.size(vehicles)} shown|">6 shown</span>
+        </div>
+
+        <!-- Vehicle rows -->
+        <div class="admin-list">
+            <p class="admin-empty" th:if="${#lists.isEmpty(vehicles)}">No vehicles yet.</p>
+
+            <div class="admin-row vehicle-row" th:each="v : ${vehicles}" data-filter-row
+                 th:attr="data-search=${#strings.toLowerCase(v.name + ' ' + v.brand.name + ' ' + v.city)}">
+                <img class="row-thumb" th:src="${v.imageUrl}" th:alt="${v.name}">
+
+                <div>
+                    <strong th:text="${v.name}">Toyota Corolla</strong>
+                    <p class="row-sub" th:text="|${v.brand.name} · ${v.category} · ${v.city} · ${v.seats} seats|">Toyota · Economy · Abuja · 5 seats</p>
+                </div>
+
+                <p class="row-rate mono"><span th:text="|₦${#numbers.formatInteger(v.dailyRate, 1, 'COMMA')}|">₦45,000</span> /day</p>
+
+                <div>
+                    <span class="status-badge" th:classappend="|status-${#strings.toLowerCase(v.status)}|" th:text="${v.status}">AVAILABLE</span>
+                </div>
+
+                <div class="row-actions">
+                    <a class="btn" th:href="@{/admin/vehicles(edit=${v.id})}">Edit</a>
+
+                    <form th:action="@{/admin/vehicles/{id}/status(id=${v.id})}" method="post">
+                        <input type="hidden" name="status" th:value="${v.status == 'AVAILABLE' ? 'MAINTENANCE' : 'AVAILABLE'}">
+                        <button class="btn-text" type="submit" th:text="${v.status == 'AVAILABLE' ? 'Send to workshop' : 'Return to fleet'}">Send to workshop</button>
+                    </form>
+
+                    <form th:action="@{/admin/vehicles/{id}/delete(id=${v.id})}" method="post" th:attr="data-confirm='Remove ' + ${v.name} + ' permanently?'">
+                        <button class="btn-text" type="submit">Remove</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add / Edit dialog. The server only draws it when a form is needed -->
+        <dialog class="admin-dialog" th:if="${form != null}" data-open-on-load th:attr="data-close-url=@{/admin/vehicles}">
+            <form th:action="@{/admin/vehicles/save}" method="post">
+                <input type="hidden" name="id" th:value="${form.id()}">
+
+                <div class="dialog-head">
+                    <h2 th:text="${form.id() == null ? 'Add vehicle' : 'Edit vehicle'}">Add vehicle</h2>
+                    <a class="dialog-close" th:href="@{/admin/vehicles}" aria-label="Close">&times;</a>
+                </div>
+
+                <p class="form-error" th:if="${dialogError}" th:text="${dialogError}"></p>
+
+                <div class="dialog-grid">
+                    <label class="form-field">
+                        <span class="mono">Name</span>
+                        <input class="input" type="text" name="name" th:value="${form.name()}" placeholder="Toyota Corolla" required>
+                    </label>
+                    <label class="form-field">
+                        <span class="mono">Brand</span>
+                        <select class="input" name="brandId" required>
+                            <option value="">Choose a brand</option>
+                            <!-- Archived brands are hidden unless this vehicle already uses one -->
+                            <option th:each="b : ${brands}" th:if="${b.status == 'ACTIVE' or b.id == form.brandId()}"
+                                    th:value="${b.id}" th:text="${b.name}" th:selected="${b.id == form.brandId()}">Toyota</option>
+                        </select>
+                    </label>
+
+                    <label class="form-field">
+                        <span class="mono">Category</span>
+                        <select class="input" name="category">
+                            <option th:each="o : ${categories}" th:value="${o}" th:text="${o}" th:selected="${o == form.category()}">Economy</option>
+                        </select>
+                    </label>
+                    <label class="form-field">
+                        <span class="mono">Pickup city</span>
+                        <select class="input" name="city">
+                            <option th:each="o : ${cities}" th:value="${o}" th:text="${o}" th:selected="${o == form.city()}">Lagos</option>
+                        </select>
+                    </label>
+
+                    <label class="form-field">
+                        <span class="mono">Transmission</span>
+                        <select class="input" name="transmission">
+                            <option th:each="o : ${transmissions}" th:value="${o}" th:text="${o}" th:selected="${o == form.transmission()}">Automatic</option>
+                        </select>
+                    </label>
+                    <label class="form-field">
+                        <span class="mono">Fuel</span>
+                        <select class="input" name="fuel">
+                            <option th:each="o : ${fuels}" th:value="${o}" th:text="${o}" th:selected="${o == form.fuel()}">Petrol</option>
+                        </select>
+                    </label>
+
+                    <label class="form-field">
+                        <span class="mono">Daily rate (₦)</span>
+                        <input class="input" type="number" name="dailyRate" min="1" th:value="${form.dailyRate()}" required>
+                    </label>
+                    <label class="form-field">
+                        <span class="mono">Seats</span>
+                        <input class="input" type="number" name="seats" min="1" th:value="${form.seats()}" required>
+                    </label>
+
+                    <label class="form-field">
+                        <span class="mono">Horsepower</span>
+                        <input class="input" type="number" name="horsepower" min="1" th:value="${form.horsepower()}" required>
+                    </label>
+                    <label class="form-field">
+                        <span class="mono">0-60 mph (s)</span>
+                        <input class="input" type="number" name="acceleration" min="0" step="0.1" th:value="${form.acceleration()}" required>
+                    </label>
+
+                    <label class="form-field">
+                        <span class="mono">Top speed (mph)</span>
+                        <input class="input" type="number" name="topSpeed" min="1" th:value="${form.topSpeed()}" required>
+                    </label>
+                    <label class="form-field">
+                        <span class="mono">Status</span>
+                        <select class="input" name="status">
+                            <option value="AVAILABLE" th:selected="${form.status() == 'AVAILABLE'}">Available</option>
+                            <option value="MAINTENANCE" th:selected="${form.status() == 'MAINTENANCE'}">Maintenance</option>
+                        </select>
+                    </label>
+
+                    <label class="form-field span-2">
+                        <span class="mono">Image (web address or file name)</span>
+                        <input class="input" type="text" name="image" th:value="${form.image()}" placeholder="https://... or corolla.jpg">
+                    </label>
+                    <label class="form-field span-2">
+                        <span class="mono">Description</span>
+                        <textarea class="input" name="description" rows="3" th:text="${form.description()}"></textarea>
+                    </label>
+                    <label class="form-field span-2">
+                        <span class="mono">Features (comma separated)</span>
+                        <input class="input" type="text" name="features" th:value="${form.features()}" placeholder="Air conditioning, Bluetooth">
+                    </label>
+                </div>
+
+                <div class="dialog-actions">
+                    <a class="btn" th:href="@{/admin/vehicles}">Cancel</a>
+                    <button class="btn btn-accent" type="submit" th:text="${form.id() == null ? 'Add vehicle' : 'Save changes'}">Add vehicle</button>
+                </div>
+            </form>
+        </dialog>
+    </section>
+</div>
+</body>
+</html>

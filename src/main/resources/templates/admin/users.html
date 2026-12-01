@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Users | FastCars Admin</title>
+    <th:block th:replace="~{fragments/layout :: head-links}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/booking.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <script th:src="@{/js/admin.js}" defer></script>
+</head>
+<body>
+<div th:replace="~{fragments/admin :: shell('users', ~{::section})}">
+    <section>
+        <p class="mono admin-label" th:text="|${#lists.size(users)} users|">2 users</p>
+
+        <div class="admin-search">
+            <label class="search-box">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input class="input" type="search" placeholder="Search name or email" data-filter-input>
+            </label>
+            <span class="mono" data-filter-count th:text="|${#lists.size(users)} shown|">2 shown</span>
+        </div>
+
+        <div class="admin-list">
+            <div class="admin-row user-row" th:each="u : ${users}" data-filter-row
+                 th:attr="data-search=${#strings.toLowerCase(u.fullName + ' ' + u.email)}">
+                <div>
+                    <strong th:text="${u.fullName}">Name</strong>
+                    <p class="row-sub" th:text="${u.email}">email@example.com</p>
+                </div>
+                <p class="row-sub" th:text="${u.phone != null and !#strings.isEmpty(u.phone) ? u.phone : 'No phone'}">No phone</p>
+                <div>
+                    <span class="status-badge" th:classappend="|status-${#strings.toLowerCase(u.role)}|" th:text="${u.role}">ADMIN</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

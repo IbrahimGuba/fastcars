@@ -19,11 +19,11 @@
 .booking-note { margin: 20px 0 28px; color: var(--muted); font-size: 13px; }
 .booking-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* Status badges (PENDING / CONFIRMED / CANCELLED) */
+/* Status badges (PENDING / CONFIRMED / CANCELLED). Shared by trips, booked and admin pages */
 .status-badge {
-  display: inline-block; padding: 4px 10px; border-radius: 999px;
-  font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  display: inline-block; padding: 5px 10px; border: 1px solid transparent;
+  font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
 }
-.status-pending   { background: #fff1ec; color: var(--accent); }
-.status-confirmed { background: #e8f6ee; color: #1a7f4b; }
-.status-cancelled { background: #f1f2f4; color: var(--muted); }
+.status-pending   { background: #fefbe8; border-color: #f1e3a1; color: #9a6a00; }
+.status-confirmed { background: #ebf8f1; border-color: #bfe5d0; color: #1a7f4b; }
+.status-cancelled { background: #fdefee; border-color: #f5cbc8; color: #d3322a; }

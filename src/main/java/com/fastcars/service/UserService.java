@@ -1,5 +1,8 @@
 package com.fastcars.service;
 
+import java.util.List;
+
+import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -56,5 +59,26 @@ public class UserService {
 
     public long count() {
         return userRepository.count();
+    }
+
+        public List<User> findAll() {
+        return userRepository.findAll(Sort.by("id"));
+    }
+
+    // Returns a message describing the first problem with a password change, or null when all is fine
+    public String checkPasswordChange(User user, String current, String newPassword, String confirm) {
+        if (!passwordMatches(user, current)) {
+            return "Your current password is incorrect.";
+        }
+        if (newPassword.length() < 8) {
+            return "The new password must be at least 8 characters.";
+        }
+        if (!newPassword.equals(confirm)) {
+            return "The new passwords do not match.";
+        }
+        if (newPassword.equals(current)) {
+            return "The new password must be different from the current one.";
+        }
+        return null;
     }
 }

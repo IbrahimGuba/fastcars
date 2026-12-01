@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Site content | FastCars Admin</title>
+    <th:block th:replace="~{fragments/layout :: head-links}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:replace="~{fragments/admin :: shell('content', ~{::section})}">
+    <section>
+        <p class="mono admin-label">Page text and contact details</p>
+
+        <form class="admin-card" th:action="@{/admin/content}" method="post">
+            <p class="form-success" th:if="${saved}">Content saved.</p>
+
+            <div class="dialog-grid">
+                <label class="form-field span-2">
+                    <span class="mono">Home page intro</span>
+                    <textarea class="input" name="homeIntro" rows="3" th:text="${content['homeIntro']}"></textarea>
+                </label>
+
+                <label class="form-field">
+                    <span class="mono">Contact email</span>
+                    <input class="input" type="text" name="contactEmail" th:value="${content['contactEmail']}">
+                </label>
+                <label class="form-field">
+                    <span class="mono">Contact phone</span>
+                    <input class="input" type="text" name="contactPhone" th:value="${content['contactPhone']}">
+                </label>
+
+                <label class="form-field">
+                    <span class="mono">Opening hours</span>
+                    <input class="input" type="text" name="openingHours" th:value="${content['openingHours']}">
+                </label>
+                <label class="form-field">
+                    <span class="mono">Pickup hubs</span>
+                    <input class="input" type="text" name="pickupHubs" th:value="${content['pickupHubs']}">
+                </label>
+            </div>
+
+            <div class="dialog-actions form-left">
+                <button class="btn btn-accent btn-lg" type="submit">Save content</button>
+            </div>
+        </form>
+    </section>
+</div>
+</body>
+</html>

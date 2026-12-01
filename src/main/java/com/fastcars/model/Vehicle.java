@@ -1,6 +1,13 @@
 package com.fastcars.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 // A rental car. Each vehicle is one row in the "vehicles" table.
 @Entity
@@ -58,6 +65,30 @@ public class Vehicle {
         this.dailyRate = dailyRate;
         this.image = image;
         this.description = description;
+    }
+
+        // Fuel type shown in the admin form. The default also fills vehicles that already exist
+    @Column(columnDefinition = "varchar(20) default 'Petrol'")
+    private String fuel = "Petrol";
+
+    private Integer topSpeed;      // in mph
+
+    @Column(length = 500)
+    private String features;       // comma separated, like "Air conditioning, Bluetooth"
+
+    public String getFuel() { return fuel; }
+    public void setFuel(String fuel) { this.fuel = fuel; }
+    public Integer getTopSpeed() { return topSpeed; }
+    public void setTopSpeed(Integer topSpeed) { this.topSpeed = topSpeed; }
+    public String getFeatures() { return features; }
+    public void setFeatures(String features) { this.features = features; }
+
+    // Templates use v.imageUrl. A full web address is used as it is; a file name points into /images/cars/
+    public String getImageUrl() {
+        if (image == null || image.isBlank()) {
+            return "";
+        }
+        return image.startsWith("http") ? image : "/images/cars/" + image;
     }
 
     // Getters are read by the templates, setters will be used by the admin forms

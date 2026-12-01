@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Testimonials | FastCars Admin</title>
+    <th:block th:replace="~{fragments/layout :: head-links}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/booking.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <script th:src="@{/js/admin.js}" defer></script>
+</head>
+<body>
+<div th:replace="~{fragments/admin :: shell('testimonials', ~{::section})}">
+    <section>
+        <p class="mono admin-label" th:text="|${#lists.size(testimonials)} reviews · ${liveCount} live|">3 reviews · 3 live</p>
+
+        <div class="admin-list">
+            <p class="admin-empty" th:if="${#lists.isEmpty(testimonials)}">No reviews yet.</p>
+
+            <div class="admin-row review-row" th:each="t : ${testimonials}">
+                <div>
+                    <p class="review-title">
+                        <strong th:text="${t.author}">Ada Okafor</strong>
+                        <span class="stars">
+                            <span th:text="${#strings.repeat('★', t.rating)}">★★★★★</span><span th:text="${#strings.repeat('☆', 5 - t.rating)}"></span>
+                        </span>
+                    </p>
+                    <p class="row-sub" th:text="${t.car != null and !#strings.isEmpty(t.car) ? t.city + ' · ' + t.car : t.city}">Lagos · Toyota Corolla</p>
+                    <p class="row-sub" th:if="${t.email != null and !#strings.isEmpty(t.email)}" th:text="${t.email}">email</p>
+                    <p class="review-text" th:text="${t.text}">Review text</p>
+                </div>
+
+                <div class="review-side">
+                    <span class="status-badge" th:classappend="|status-${#strings.toLowerCase(t.status)}|" th:text="${t.status}">ACTIVE</span>
+
+                    <form th:action="@{/admin/testimonials/{id}/status(id=${t.id})}" method="post">
+                        <button class="btn" type="submit" th:text="${t.status == 'ACTIVE' ? 'Deactivate' : 'Activate'}">Deactivate</button>
+                    </form>
+
+                    <form th:action="@{/admin/testimonials/{id}/delete(id=${t.id})}" method="post" data-confirm="Delete this review permanently?">
+                        <button class="btn-text" type="submit">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

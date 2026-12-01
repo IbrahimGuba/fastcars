@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Subscribers | FastCars Admin</title>
+    <th:block th:replace="~{fragments/layout :: head-links}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <script th:src="@{/js/admin.js}" defer></script>
+</head>
+<body>
+<div th:replace="~{fragments/admin :: shell('subscribers', ~{::section})}">
+    <section>
+        <p class="mono admin-label" th:text="|${#lists.size(subscribers)} subscribers|">0 subscribers</p>
+
+        <div class="empty-card" th:if="${#lists.isEmpty(subscribers)}">
+            <h2>No subscribers yet</h2>
+            <p>Emails people add in the footer newsletter box appear here.</p>
+        </div>
+
+        <div class="admin-list" th:unless="${#lists.isEmpty(subscribers)}">
+            <div class="admin-row subscriber-row" th:each="s : ${subscribers}">
+                <strong th:text="${s.email}">someone@example.com</strong>
+                <p class="row-sub" th:text="${#temporals.format(s.createdAt, 'd MMM yyyy')}">1 Dec 2026</p>
+                <form th:action="@{/admin/subscribers/{id}/delete(id=${s.id})}" method="post" data-confirm="Remove this subscriber?">
+                    <button class="btn-text" type="submit">Remove</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

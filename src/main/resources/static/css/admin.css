@@ -1,0 +1,176 @@
+/* ---------- Admin frame ---------- */
+.admin-page { padding: 64px 0 96px; }
+.admin-eyebrow { margin-bottom: 16px; color: var(--muted); }
+.admin-title { padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--line); }
+
+.admin-layout { display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: start; }
+
+/* Sidebar */
+.admin-nav { display: flex; flex-direction: column; gap: 2px; padding: 8px; background: var(--surface); border: 1px solid var(--line); }
+.admin-nav a {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+  font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text);
+}
+.admin-nav a:hover { color: var(--ink); }
+.admin-nav a.active { background: var(--ink); color: #fff; }
+.admin-nav svg, .dash-label svg, .admin-link svg, .search-box svg {
+  flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.admin-nav svg { width: 14px; height: 14px; }
+
+.admin-label { margin-bottom: 16px; color: var(--muted); }
+
+/* ---------- Dashboard ---------- */
+/* 1px gaps over a grey background draw the hairlines between cards */
+.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.dash-card { display: block; padding: 22px 24px 24px; background: #fff; }
+.dash-card:hover { background: var(--surface); }
+.dash-label { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
+.dash-label svg { width: 14px; height: 14px; }
+.dash-number { margin: 14px 0 6px; font-family: "Outfit", sans-serif; font-size: 40px; font-weight: 800; line-height: 1; color: var(--ink); }
+.dash-note { font-size: 14px; color: var(--text); }
+.dash-alert { margin-top: 12px; color: var(--accent); }
+
+.admin-note { margin-top: 32px; padding: 24px; background: #fff; border: 1px solid var(--line); }
+.admin-note p:not(.mono) { margin: 12px 0 16px; font-size: 15px; line-height: 1.6; color: var(--text); }
+.admin-link { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); }
+.admin-link svg { width: 14px; height: 14px; }
+
+/* ---------- Lists (bookings now, vehicles and others later) ---------- */
+.admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.admin-tabs a { padding: 10px 16px; background: #fff; border: 1px solid var(--line); color: var(--text); }
+.admin-tabs a.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+.admin-search { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.admin-search .mono { color: var(--muted); }
+.search-box { position: relative; flex: 0 1 460px; }
+.search-box svg { position: absolute; left: 14px; top: 50%; width: 15px; height: 15px; transform: translateY(-50%); color: var(--muted); }
+.search-box .input { width: 100%; padding: 10px 12px 10px 40px; }
+
+.admin-list { background: #fff; border: 1px solid var(--line); }
+.admin-row { display: grid; align-items: center; gap: 20px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.admin-row:last-child { border-bottom: 0; }
+[data-filter-row][hidden] { display: none; }   /* used by admin.js search */
+.admin-empty { padding: 32px 20px; text-align: center; font-size: 14px; color: var(--muted); }
+
+.booking-row { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) 110px 190px 150px; }
+.booking-row strong { display: block; font-family: "Outfit", sans-serif; font-size: 16px; font-weight: 700; color: var(--ink); }
+.booking-row p { margin-top: 2px; font-size: 13px; color: var(--text); }
+.booking-row p.mono { font-size: 10.5px; color: var(--muted); }
+.row-total strong { font-family: "JetBrains Mono", monospace; font-size: 13px; }
+.row-total p.mono { font-size: 10px; }
+.row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+
+.btn-text { padding: 8px 12px; background: none; border: 0; font: inherit; font-size: 14px; font-weight: 500; color: var(--ink); cursor: pointer; }
+.btn-text:hover { color: var(--accent); }
+
+@media (max-width: 960px) {
+  .admin-layout { grid-template-columns: 1fr; }
+  .admin-nav { flex-direction: row; overflow-x: auto; }
+  .admin-nav a { white-space: nowrap; }
+  .booking-row { grid-template-columns: 1fr 1fr; }
+  .row-actions { justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+  .dash-grid { grid-template-columns: 1fr; }
+  .booking-row { grid-template-columns: 1fr; }
+  .search-box { flex: 1; }
+}
+
+/* ---------- Vehicles and brands ---------- */
+.admin-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.admin-head .admin-label { margin-bottom: 0; }
+.admin-head .btn svg { width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.admin-content .form-error { margin-bottom: 16px; }
+
+/* Vehicle stats: four cells with hairlines between them */
+.fleet-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-bottom: 20px; background: var(--line); border: 1px solid var(--line); }
+.fleet-stats > div { padding: 18px 20px; background: #fff; }
+.fleet-stats .mono { color: var(--muted); }
+.fleet-stats .mono:last-child { font-size: 10px; }
+.fleet-number { margin: 8px 0 6px; font-family: "Outfit", sans-serif; font-size: 26px; font-weight: 800; line-height: 1; color: var(--ink); }
+
+.vehicle-row { grid-template-columns: 118px minmax(0, 1fr) 130px 120px auto; }
+.brand-row { grid-template-columns: minmax(0, 1fr) 120px auto; }
+.vehicle-row strong, .brand-row strong { display: block; font-family: "Outfit", sans-serif; font-size: 17px; font-weight: 700; color: var(--ink); }
+.row-sub { margin-top: 2px; font-size: 13px; color: var(--text); }
+.row-thumb { width: 118px; height: 79px; object-fit: cover; background: var(--surface); }
+.row-rate { font-size: 11px; color: var(--muted); }
+.row-rate span { font-size: 12px; font-weight: 700; color: var(--ink); }
+.vehicle-row .row-actions, .brand-row .row-actions { gap: 8px; }
+
+.brand-id { display: flex; align-items: center; gap: 14px; }
+.brand-logo { width: 40px; height: 40px; object-fit: contain; }
+
+/* Extra badge colours (the base style is in booking.css) */
+.status-available, .status-active { background: #ebf8f1; border-color: #bfe5d0; color: #1a7f4b; }
+.status-maintenance { background: #fefbe8; border-color: #f1e3a1; color: #9a6a00; }
+.status-archived { background: #f1f2f4; border-color: #dfe2e7; color: var(--muted); }
+
+.empty-card { padding: 64px 24px; text-align: center; border: 1px dashed var(--line); }
+.empty-card h2 { font-family: "Outfit", sans-serif; font-size: 20px; font-weight: 800; color: var(--ink); }
+.empty-card p { margin-top: 8px; font-size: 15px; color: var(--text); }
+
+/* ---------- Add / Edit dialog ---------- */
+.admin-dialog { width: min(720px, calc(100% - 32px)); max-height: calc(100vh - 48px); padding: 28px; border: 1px solid var(--line); background: #fff; color: var(--ink); box-shadow: 0 24px 60px rgba(11, 16, 32, 0.25); }
+.admin-dialog.narrow { width: min(560px, calc(100% - 32px)); }
+.admin-dialog::backdrop { background: rgba(11, 16, 32, 0.45); }
+.dialog-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.dialog-head h2 { font-family: "Outfit", sans-serif; font-size: 20px; font-weight: 800; }
+.dialog-close { font-size: 26px; line-height: 1; color: var(--muted); }
+.dialog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+.dialog-grid .span-2 { grid-column: span 2; }
+.dialog-grid textarea.input { resize: vertical; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+
+@media (max-width: 960px) {
+  .fleet-stats { grid-template-columns: 1fr 1fr; }
+  .vehicle-row { grid-template-columns: 118px 1fr; }
+  .brand-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .dialog-grid { grid-template-columns: 1fr; }
+  .dialog-grid .span-2 { grid-column: auto; }
+}
+
+/* ---------- Testimonials, subscribers, users, site content, account ---------- */
+.review-row { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.review-title { display: flex; align-items: center; gap: 10px; }
+.review-title strong { font-family: "Outfit", sans-serif; font-size: 17px; font-weight: 700; color: var(--ink); }
+.stars { font-size: 14px; letter-spacing: 1px; color: var(--accent); }
+.review-text { max-width: 760px; margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--text); }
+.review-side { display: flex; align-items: center; gap: 8px; }
+
+.subscriber-row { grid-template-columns: minmax(0, 1fr) 180px auto; }
+.subscriber-row strong { font-size: 15px; color: var(--ink); }
+.user-row { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 120px; }
+.user-row strong { display: block; font-family: "Outfit", sans-serif; font-size: 16px; font-weight: 700; color: var(--ink); }
+
+/* Extra badge colours (the base style is in booking.css) */
+.status-inactive, .status-customer { background: #f1f2f4; border-color: #dfe2e7; color: var(--muted); }
+.status-admin { background: #fff1ec; border-color: #ffd2c4; color: var(--accent); }
+
+/* Cards used by Site content and Account */
+.admin-card { padding: 28px; background: #fff; border: 1px solid var(--line); }
+.admin-card .form-success { margin-bottom: 16px; }
+.dialog-actions.form-left { justify-content: flex-start; }
+
+.account-box { max-width: 560px; }
+.account-icon { width: 22px; height: 22px; margin-bottom: 14px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.account-box h2 { font-family: "Outfit", sans-serif; font-size: 20px; font-weight: 800; color: var(--ink); }
+.account-box > p { margin: 8px 0 20px; font-size: 15px; line-height: 1.6; color: var(--text); }
+.account-box form { display: grid; gap: 16px; }
+
+@media (max-width: 960px) {
+  .review-row { grid-template-columns: 1fr; }
+  .subscriber-row { grid-template-columns: 1fr auto; }
+  .user-row { grid-template-columns: 1fr; }
+}
+
+/* Queries */
+.status-new { background: #fff1ec; border-color: #ffd2c4; color: var(--accent); }
+.status-read { background: #f1f2f4; border-color: #dfe2e7; color: var(--muted); }
+.query-topic { color: var(--muted); font-size: 10.5px; }
+.query-date { margin-top: 10px; }
+.review-side { flex-wrap: wrap; justify-content: flex-end; }

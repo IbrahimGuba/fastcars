@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bookings | FastCars Admin</title>
+    <th:block th:replace="~{fragments/layout :: head-links}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/booking.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <script th:src="@{/js/admin.js}" defer></script>
+</head>
+<body>
+<div th:replace="~{fragments/admin :: shell('bookings', ~{::section})}">
+    <section>
+        <p class="mono admin-label" th:text="|${allCount} bookings on record|">3 bookings on record</p>
+        <p class="form-error" th:if="${pageError}" th:text="${pageError}"></p>
+
+        <!-- Status tabs: the page reloads with ?status=... -->
+        <nav class="admin-tabs">
+            <a class="mono" th:classappend="${tab == 'all'} ? 'active'" th:href="@{/admin/bookings}" th:text="|All (${allCount})|">All (3)</a>
+            <a class="mono" th:classappend="${tab == 'pending'} ? 'active'" th:href="@{/admin/bookings(status='pending')}" th:text="|Pending (${pendingCount})|">Pending (1)</a>
+            <a class="mono" th:classappend="${tab == 'confirmed'} ? 'active'" th:href="@{/admin/bookings(status='confirmed')}" th:text="|Confirmed (${confirmedCount})|">Confirmed (0)</a>
+            <a class="mono" th:classappend="${tab == 'cancelled'} ? 'active'" th:href="@{/admin/bookings(status='cancelled')}" th:text="|Cancelled (${cancelledCount})|">Cancelled (2)</a>
+        </nav>
+
+        <div class="admin-search">
+            <label class="search-box">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input class="input" type="search" placeholder="Search customer, car or reference" data-filter-input>
+            </label>
+            <span class="mono" data-filter-count th:text="|${#lists.size(bookings)} shown|">3 shown</span>
+        </div>
+
+        <div class="admin-list">
+            <p class="admin-empty" th:if="${#lists.isEmpty(bookings)}">No bookings here.</p>
+
+            <div class="admin-row booking-row" th:each="b : ${bookings}" data-filter-row
+                 th:attr="data-search=${#strings.toLowerCase(b.fullName + ' ' + b.vehicle.name + ' ' + b.reference)}">
+                <div class="row-who">
+                    <strong th:text="${b.fullName}">Name</strong>
+                    <p th:text="|${b.phone} · ${b.vehicle.city}|">0803 000 0000 · Abuja</p>
+                    <p class="mono" th:text="|#${b.reference}|">#08AB428B</p>
+                </div>
+
+                <div class="row-what">
+                    <strong th:text="${b.vehicle.name}">Toyota Corolla</strong>
+                    <p th:text="|${#temporals.format(b.startDate, 'd MMM yyyy')} → ${#temporals.format(b.endDate, 'd MMM yyyy')}|">27 Nov 2026 → 30 Nov 2026</p>
+                </div>
+
+                <div class="row-total">
+                    <strong th:text="|₦${#numbers.formatInteger(b.total, 1, 'COMMA')}|">₦180,000</strong>
+                    <p class="mono" th:text="|${b.days} ${b.days == 1 ? 'day' : 'days'}|">4 days</p>
+                </div>
+
+                <div>
+                    <span class="status-badge" th:classappend="|status-${#strings.toLowerCase(b.status)}|" th:text="${b.statusLabel}">Awaiting confirmation</span>
+                </div>
+
+                <div class="row-actions">
+                    <form th:if="${b.status == 'PENDING' and b.upcoming}" th:action="@{/admin/bookings/{ref}/confirm(ref=${b.reference})}" method="post">
+                        <button class="btn btn-accent" type="submit">Confirm</button>
+                    </form>
+                    <form th:if="${b.upcoming}" th:action="@{/admin/bookings/{ref}/cancel(ref=${b.reference})}" method="post">
+                        <button class="btn-text" type="submit">Cancel</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

@@ -59,7 +59,7 @@
                 <p>Daily car rentals across Lagos, Abuja and Port Harcourt.<br>
                    Transparent rates, no hidden fees.</p>
 
-                <form class="subscribe" th:action="@{/subscribe}" method="post">
+                <form class="subscribe" id="subscribe" th:action="@{/subscribe}" method="post">
                     <label class="mono" for="subscribe-email">New cars and offers, by email</label>
                     <div>
                         <input class="input" id="subscribe-email" type="email" name="email" placeholder="you@email.com" required>
@@ -69,6 +69,9 @@
                         </button>
                     </div>
                 </form>
+
+                <p class="form-success" th:if="${subscribeMessage}" th:text="${subscribeMessage}"></p>
+                <p class="form-error" th:if="${subscribeError}" th:text="${subscribeError}"></p>    
             </div>
 
             <!-- Fleet and location links will point to filtered results once filtering uses the database -->

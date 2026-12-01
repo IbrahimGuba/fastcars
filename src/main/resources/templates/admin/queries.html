@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Queries | FastCars Admin</title>
+    <th:block th:replace="~{fragments/layout :: head-links}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/booking.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <script th:src="@{/js/admin.js}" defer></script>
+</head>
+<body>
+<div th:replace="~{fragments/admin :: shell('queries', ~{::section})}">
+    <section>
+        <p class="mono admin-label" th:text="|${#lists.size(queries)} messages · ${newCount} new|">0 messages · 0 new</p>
+
+        <div class="empty-card" th:if="${#lists.isEmpty(queries)}">
+            <h2>No messages yet</h2>
+            <p>Questions sent through the contact form appear here.</p>
+        </div>
+
+        <div class="admin-list" th:unless="${#lists.isEmpty(queries)}">
+            <div class="admin-row review-row" th:each="q : ${queries}">
+                <div>
+                    <p class="review-title">
+                        <strong th:text="${q.name}">Name</strong>
+                        <span class="mono query-topic" th:text="${q.topic}">General enquiry</span>
+                    </p>
+                    <p class="row-sub" th:text="${q.phone.isEmpty() ? q.email : q.email + ' · ' + q.phone}">email · phone</p>
+                    <p class="review-text" th:text="${q.message}">Message</p>
+                    <p class="row-sub query-date" th:text="${#temporals.format(q.createdAt, 'd MMM yyyy, HH:mm')}">1 Dec 2026, 09:30</p>
+                </div>
+
+                <div class="review-side">
+                    <span class="status-badge" th:classappend="|status-${#strings.toLowerCase(q.status)}|" th:text="${q.status}">NEW</span>
+                    <a class="btn" th:href="|mailto:${q.email}|">Reply</a>
+
+                    <form th:action="@{/admin/queries/{id}/status(id=${q.id})}" method="post">
+                        <button class="btn-text" type="submit" th:text="${q.status == 'NEW' ? 'Mark as read' : 'Mark as new'}">Mark as read</button>
+                    </form>
+
+                    <form th:action="@{/admin/queries/{id}/delete(id=${q.id})}" method="post" data-confirm="Delete this message permanently?">
+                        <button class="btn-text" type="submit">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>
